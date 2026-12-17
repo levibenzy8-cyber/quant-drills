@@ -1,0 +1,451 @@
+# Level 2: Probability basics. Wording and solutions written for quant-drills.
+
+[[problem]]
+id = "p01"
+level = 2
+title = "Two dice sum to 8"
+difficulty = "easy"
+topic = "dice"
+prompt = '''You roll two fair six-sided dice. What is the probability their sum is 8?'''
+asks = "P(sum = 8) out of the 36 equally likely ordered pairs."
+answer = "5/36"
+hints = [
+  "Treat the dice as red and blue so all 36 pairs are equally likely.",
+  "List the pairs: (2,6), (3,5), (4,4), (5,3), (6,2).",
+]
+solution = '''
+36 equally likely (red, blue) pairs. Sum 8: (2,6), (3,5), (4,4), (5,3), (6,2), which is 5 pairs.
+
+P = **5/36** ≈ 0.139.
+
+Shortcut: for sums 2..7 the count of ways is (sum − 1), and for 7..12 it's (13 − sum). 13 − 8 = 5.
+'''
+takeaway = "Two dice: ways to make s = 6 − |s − 7|. Memorize it, it comes up constantly."
+source = "Classic"
+
+[[problem]]
+id = "p02"
+level = 2
+title = "At least one six in three rolls"
+difficulty = "easy"
+topic = "complement"
+prompt = '''You roll a fair die 3 times. What is the probability you see **at least one** six?'''
+asks = "1 − P(no six in any of 3 rolls)."
+answer = "91/216"
+hints = [
+  "'At least one' → flip it around. What's P(no sixes)?",
+  "Each roll misses with probability 5/6, independently.",
+]
+solution = '''
+P(no six) = (5/6)^3 = 125/216.
+
+P(at least one) = 1 − 125/216 = **91/216** ≈ 0.421.
+
+Trap: 1/6 + 1/6 + 1/6 = 1/2 is wrong because it counts "two sixes" outcomes more than once. (With 6 rolls it would give 1, which is clearly impossible.)
+'''
+takeaway = "At least one = 1 − P(none). Adding probabilities only works for events that can't both happen."
+source = "Classic"
+
+[[problem]]
+id = "p03"
+level = 2
+title = "Two aces"
+difficulty = "easy"
+topic = "cards"
+prompt = '''You draw 2 cards from a shuffled 52-card deck without putting the first back. What is the probability both are aces?'''
+asks = "P(first ace) × P(second ace | first was an ace)."
+answer = "1/221"
+hints = [
+  "First card: 4 aces out of 52.",
+  "Second card: now 3 aces out of 51 cards.",
+]
+solution = '''
+(4/52) × (3/51) = 12/2652 = **1/221** ≈ 0.0045.
+
+Same with counting: C(4,2)/C(52,2) = 6/1326 = 1/221.
+'''
+takeaway = "Without replacement: the numbers shrink after each draw. Sequential × or combinations, both work."
+source = "Classic"
+
+[[problem]]
+id = "p04"
+level = 2
+title = "Exactly two heads"
+difficulty = "easy"
+topic = "binomial"
+prompt = '''You flip a fair coin 4 times. What is the probability of exactly 2 heads?'''
+asks = "Number of 4-flip sequences with 2 heads, divided by 16."
+answer = "3/8"
+hints = [
+  "There are 2^4 = 16 equally likely sequences.",
+  "Choose which 2 of the 4 flips are heads: C(4,2).",
+]
+solution = '''
+C(4,2) = 6 sequences (HHTT, HTHT, HTTH, THHT, THTH, TTHH) out of 16.
+
+6/16 = **3/8** = 0.375.
+
+Note it's not 1/2. "Half heads" gets less likely as you flip more coins, even though it stays the single most likely count.
+'''
+takeaway = "Binomial: P(k heads in n) = C(n,k) · p^k · (1−p)^(n−k)."
+source = "Classic"
+
+[[problem]]
+id = "p05"
+level = 2
+title = "Shared birthday"
+difficulty = "medium"
+topic = "complement"
+prompt = '''23 people are in a room. Assume 365 equally likely birthdays (ignore leap years). What is the probability at least two share a birthday? Give 3 decimal places.'''
+asks = "1 − P(all 23 birthdays are different)."
+answer = "0.5073"
+hints = [
+  "Complement: P(all different). Person 2 must avoid 1 day, person 3 must avoid 2 days...",
+  "P(all different) = (365/365)(364/365)(363/365)...(343/365).",
+]
+solution = '''
+P(all different) = 365/365 × 364/365 × ... × 343/365 ≈ 0.4927.
+
+P(shared) = 1 − 0.4927 ≈ **0.507**.
+
+Why so high with only 23 people: there are C(23,2) = 253 **pairs**, and each pair has a 1/365 chance. Quick estimate: 1 − e^(−253/365) ≈ 1 − e^(−0.69) ≈ 0.50.
+'''
+takeaway = "Think in pairs: n people make n(n−1)/2 chances to collide. P ≈ 1 − e^(−pairs/365)."
+source = "Classic (birthday problem)"
+
+[[problem]]
+id = "p06"
+level = 2
+title = "Highest die is 4"
+difficulty = "medium"
+topic = "dice"
+prompt = '''You roll two fair dice. What is the probability that the **larger** of the two numbers is exactly 4?'''
+asks = "P(max of two dice = 4) = P(max ≤ 4) − P(max ≤ 3)."
+answer = "7/36"
+hints = [
+  "P(both dice ≤ 4) is easy: (4/6)^2.",
+  "max = 4 means 'both ≤ 4' but not 'both ≤ 3'.",
+]
+solution = '''
+P(max ≤ 4) = 16/36 (both dice in {1,2,3,4}). P(max ≤ 3) = 9/36.
+
+P(max = 4) = 16/36 − 9/36 = **7/36**.
+
+Check by listing: (4,1),(4,2),(4,3),(1,4),(2,4),(3,4),(4,4) → 7. ✓
+'''
+takeaway = "For a maximum: P(max = k) = P(max ≤ k) − P(max ≤ k−1), and P(max ≤ k) multiplies."
+source = "Classic"
+
+[[problem]]
+id = "p07"
+level = 2
+title = "Three different faces"
+difficulty = "medium"
+topic = "dice"
+prompt = '''You roll three fair dice. What is the probability that all three show different numbers?'''
+asks = "Ordered outcomes with 3 distinct faces, out of 216."
+answer = "5/9"
+hints = [
+  "First die: anything. Second die must avoid one value. Third must avoid two.",
+  "1 × 5/6 × 4/6.",
+]
+solution = '''
+1 × (5/6) × (4/6) = 20/36 = **5/9** ≈ 0.556.
+
+Counting: 6 × 5 × 4 = 120 good outcomes out of 216. 120/216 = 5/9.
+'''
+takeaway = "'All different' → go one at a time, each must avoid the values already used."
+source = "Classic"
+
+[[problem]]
+id = "p08"
+level = 2
+title = "Same suit"
+difficulty = "medium"
+topic = "cards"
+prompt = '''You draw two cards from a shuffled deck. What is the probability they are the same suit?'''
+asks = "P(second card matches the suit of the first)."
+answer = "4/17"
+hints = [
+  "The first card can be anything. It only fixes which suit you need.",
+  "12 cards of that suit remain among 51.",
+]
+solution = '''
+The first card can be anything. The second must match its suit: 12 of the remaining 51 cards.
+
+12/51 = **4/17** ≈ 0.235.
+'''
+takeaway = "Let the first item be 'free' and ask what the next one must do. It saves a lot of counting."
+source = "Classic"
+
+[[problem]]
+id = "p09"
+level = 2
+title = "A or B"
+difficulty = "easy"
+topic = "union"
+prompt = '''Events A and B are independent, with P(A) = 0.3 and P(B) = 0.5. What is P(A or B)?'''
+asks = "P(A) + P(B) − P(A and B), with P(A and B) = P(A)P(B)."
+answer = "0.65"
+hints = [
+  "Independent → P(A and B) = 0.3 × 0.5.",
+  "Or use the complement: 1 − P(neither).",
+]
+solution = '''
+P(A and B) = 0.3 × 0.5 = 0.15.
+
+P(A or B) = 0.3 + 0.5 − 0.15 = **0.65**.
+
+Check with the complement: P(neither) = 0.7 × 0.5 = 0.35, and 1 − 0.35 = 0.65. ✓
+'''
+takeaway = "Two routes to 'or': inclusion-exclusion, or 1 − P(neither). Use one to check the other."
+source = "Original"
+
+[[problem]]
+id = "p10"
+level = 2
+title = "One of each color"
+difficulty = "medium"
+topic = "without replacement"
+prompt = '''A bag has 5 red and 3 blue marbles. You draw 2 without replacement. What is the probability you get one red and one blue?'''
+asks = "(red-blue pairs) / (all pairs) when drawing 2 of 8."
+answer = "15/28"
+hints = [
+  "Count unordered pairs: how many pairs total, and how many are one red + one blue?",
+  "C(8,2) total; 5 × 3 mixed pairs.",
+]
+solution = '''
+Total pairs: C(8,2) = 28. Mixed pairs: 5 × 3 = 15.
+
+P = **15/28** ≈ 0.536.
+
+Sequential check: P(R then B) + P(B then R) = (5/8)(3/7) + (3/8)(5/7) = 15/56 + 15/56 = 30/56 = 15/28. ✓
+'''
+takeaway = "If you go sequential, remember both orders (RB and BR)."
+source = "Classic"
+
+[[problem]]
+id = "p11"
+level = 2
+title = "First six on roll three"
+difficulty = "easy"
+topic = "geometric"
+prompt = '''You roll a die repeatedly. What is the probability that the first six appears on exactly the 3rd roll?'''
+asks = "P(not six, not six, six)."
+answer = "25/216"
+hints = [
+  "Rolls 1 and 2 must not be six. Roll 3 must be six.",
+  "(5/6)(5/6)(1/6).",
+]
+solution = '''
+(5/6) × (5/6) × (1/6) = **25/216** ≈ 0.116.
+
+General rule: P(first success on try k) = (1−p)^(k−1) · p. This is the geometric distribution.
+'''
+takeaway = "First success on try k = (fail)^(k−1) × (success)."
+source = "Classic"
+
+[[problem]]
+id = "p12"
+level = 2
+title = "Four random picks, all different"
+difficulty = "medium"
+topic = "all different"
+prompt = '''4 people each secretly pick a whole number from 1 to 10, uniformly and independently. What is the probability all 4 numbers are different?'''
+asks = "P(4 independent picks from 10 values have no repeats)."
+answer = "0.504"
+hints = [
+  "This is a mini birthday problem with 10 'days'.",
+  "1 × 9/10 × 8/10 × 7/10.",
+]
+solution = '''
+1 × 0.9 × 0.8 × 0.7 = **0.504**.
+
+So with only 4 people and 10 numbers, a repeat is about a coin flip. It's the same idea as the birthday problem.
+'''
+takeaway = "Collisions happen fast: n picks from N values collide often once n is around √N."
+source = "Original"
+
+[[problem]]
+id = "p13"
+level = 2
+title = "All-women committee"
+difficulty = "easy"
+topic = "combinations"
+prompt = '''A random 3-person committee is chosen from 6 men and 4 women. What is the probability all 3 are women?'''
+asks = "C(4,3) / C(10,3)."
+answer = "1/30"
+hints = [
+  "Favorable: committees made only of women.",
+  "C(4,3) = 4 out of C(10,3) = 120.",
+]
+solution = '''
+4 / 120 = **1/30** ≈ 0.033.
+
+Sequential: (4/10)(3/9)(2/8) = 24/720 = 1/30. ✓
+'''
+takeaway = "Probability = counting ÷ counting. Level 1 skills do the work."
+source = "Classic"
+
+[[problem]]
+id = "p14"
+level = 2
+title = "Distinct digits"
+difficulty = "medium"
+topic = "counting"
+prompt = '''A whole number from 100 to 999 is chosen uniformly at random. What is the probability that its three digits are all different?'''
+asks = "(3-digit numbers with distinct digits) / 900."
+answer = "0.72"
+hints = [
+  "First digit: 1–9 (9 options). Second: 0–9 except the first (9 options).",
+  "Third: 8 options. Divide by 900 numbers in total.",
+]
+solution = '''
+- Hundreds digit: 9 choices (not 0).
+- Tens digit: 9 choices (0 is allowed now, but not the hundreds digit).
+- Units digit: 8 choices.
+
+9 × 9 × 8 = 648. 648 / 900 = **0.72**.
+'''
+takeaway = "Handle the most restricted slot first (here the leading digit can't be 0)."
+source = "Original"
+
+[[problem]]
+id = "p15"
+level = 2
+title = "Best of seven"
+difficulty = "hard"
+topic = "binomial"
+prompt = '''Team A wins each game against Team B with probability 0.6, independently. They play a best-of-7 series (first to 4 wins). What is the probability Team A wins the series? Give 3 decimals.'''
+asks = "P(A gets 4 wins before B gets 4)."
+answer = "0.7102"
+hints = [
+  "Trick: pretend they always play all 7 games. Does that change who wins?",
+  "Then A wins the series ⇔ A wins at least 4 of 7: sum C(7,k)(0.6)^k(0.4)^(7−k) for k = 4..7.",
+]
+solution = '''
+Play all 7 games, even after someone clinches. That can't change the winner, and now it's a plain binomial.
+
+P(A wins ≥ 4 of 7) = Σ C(7,k)·0.6^k·0.4^(7−k), for k = 4..7:
+- k=4: 35 × 0.1296 × 0.064 = 0.2903
+- k=5: 21 × 0.07776 × 0.16 = 0.2613
+- k=6: 7 × 0.046656 × 0.4 = 0.1306
+- k=7: 0.6^7 = 0.0280
+
+Total ≈ **0.710**.
+
+Notice a 60% edge per game becomes 71% per series. Longer series favor the better team.
+'''
+takeaway = "'Play out the remaining games anyway' turns a stopping problem into a binomial."
+source = "Classic"
+
+[[problem]]
+id = "p16"
+level = 2
+title = "Ace or heart"
+difficulty = "easy"
+topic = "union"
+prompt = '''You draw one card. What is the probability it is an ace **or** a heart?'''
+asks = "P(ace) + P(heart) − P(ace of hearts)."
+answer = "4/13"
+hints = [
+  "4 aces, 13 hearts. Is any card both?",
+  "The ace of hearts is in both groups. Count it once.",
+]
+solution = '''
+4 aces + 13 hearts − 1 (ace of hearts, counted twice) = 16 cards.
+
+16/52 = **4/13** ≈ 0.308.
+'''
+takeaway = "Look for the overlap before you add."
+source = "Classic"
+
+[[problem]]
+id = "p17"
+level = 2
+title = "Dart near the center"
+difficulty = "medium"
+topic = "geometric probability"
+prompt = '''A dart lands uniformly at random in a 1×1 square. What is the probability it is within distance 1/2 of the square's center? Give 3 decimals.'''
+asks = "Area of a radius-1/2 circle (it fits inside the square) divided by the square's area 1."
+answer = "0.7854"
+hints = [
+  "Uniform in an area → probability = good area / total area.",
+  "The circle of radius 1/2 just touches the sides, so it's fully inside. Area = π(1/2)^2.",
+]
+solution = '''
+Good region: a circle of radius 1/2, area π/4. Total area: 1.
+
+P = π/4 ≈ **0.785**.
+'''
+takeaway = "Continuous uniform → probability is a ratio of lengths, areas or volumes."
+source = "Classic"
+
+[[problem]]
+id = "p18"
+level = 2
+title = "Meeting for lunch"
+difficulty = "hard"
+topic = "geometric probability"
+prompt = '''Two friends each arrive at a café at a uniformly random time between 12:00 and 1:00, independently. Each waits 15 minutes for the other, then leaves. What is the probability they meet?'''
+asks = "P(|X − Y| ≤ 1/4) for X, Y uniform on [0,1]."
+answer = "7/16"
+hints = [
+  "Draw the 1×1 square of (X, Y). Which region means they meet?",
+  "They miss in two corner triangles, each with legs 3/4.",
+]
+solution = '''
+Plot arrival times as a point (X, Y) in the unit square. They meet when |X − Y| ≤ 1/4: a band around the diagonal.
+
+They miss in two corner triangles, each with legs 3/4: area 2 × ½ × (3/4)^2 = 9/16.
+
+P(meet) = 1 − 9/16 = **7/16** ≈ 0.4375.
+'''
+takeaway = "Two uniform variables → draw the square and find the region's area."
+source = "Classic"
+
+[[problem]]
+id = "p19"
+level = 2
+title = "Broken stick triangle"
+difficulty = "hard"
+topic = "geometric probability"
+prompt = '''A 1-meter stick is broken at two points chosen uniformly and independently along it. What is the probability the three pieces can form a triangle?'''
+asks = "P(every piece is shorter than 1/2), which is the triangle condition."
+answer = "1/4"
+hints = [
+  "Three lengths form a triangle exactly when each one is less than half the total.",
+  "Draw the square of the two break points. The region where no piece reaches 1/2 is two small triangles.",
+]
+solution = '''
+Triangle ⇔ no piece is ≥ 1/2 (each side must be shorter than the other two combined, which here means < 1/2).
+
+Plot the two break points (X, Y) in the unit square. Say X < Y. The pieces are X, Y − X and 1 − Y. All < 1/2 means X < 1/2, Y > 1/2, and Y − X < 1/2. That's a triangle of area 1/8. The X > Y half gives another 1/8.
+
+Total = **1/4**.
+'''
+takeaway = "Translate the condition into inequalities, then into a region of the square."
+source = "Classic (broken stick problem)"
+
+[[problem]]
+id = "p20"
+level = 2
+title = "One of every suit"
+difficulty = "hard"
+topic = "cards"
+prompt = '''You draw 4 cards from a shuffled deck. What is the probability you get one card of each suit? Give 3 decimals.'''
+asks = "(ways to take one card from each suit) / C(52,4)."
+answer = "0.1055"
+hints = [
+  "Favorable hands: pick 1 of 13 spades, 1 of 13 hearts, ...",
+  "13^4 / C(52,4).",
+]
+solution = '''
+Favorable: 13 × 13 × 13 × 13 = 28,561. Total: C(52,4) = 270,725.
+
+28,561 / 270,725 ≈ **0.1055**.
+
+Sequential check: 1 × (39/51) × (26/50) × (13/49) ≈ 0.1055. ✓ Each new card must come from a suit you don't have yet.
+'''
+takeaway = "Count favorable hands by building them; verify with the sequential method."
+source = "Classic"

@@ -1,0 +1,452 @@
+# Level 1: Counting. All wording and solutions written for quant-drills.
+# "Classic" = a standard problem found in many textbooks; the text here is ours.
+
+[[problem]]
+id = "c01"
+level = 1
+title = "License plates"
+difficulty = "easy"
+topic = "multiplication principle"
+prompt = '''A state's license plates are 3 letters (A–Z) followed by 3 digits (0–9). Letters and digits may repeat. How many different plates are possible?'''
+asks = "Count 6 slots in a row, where each slot is filled independently."
+answer = "17576000"
+hints = [
+  "Each of the 6 positions is its own choice. How many options does each one have?",
+  "Letters: 26 options each. Digits: 10 options each. Multiply all six.",
+]
+solution = '''
+Each position is filled independently, so multiply the choices:
+
+26 × 26 × 26 × 10 × 10 × 10 = 17,576 × 1,000 = **17,576,000**.
+
+Why multiply: for every choice of the first letter there are 26 second letters, and so on. Each new slot multiplies the count.
+'''
+takeaway = "Independent choices in a row → multiply. Repeats allowed → same count in every slot."
+source = "Classic"
+
+[[problem]]
+id = "c02"
+level = 1
+title = "Ice cream order"
+difficulty = "easy"
+topic = "multiplication principle"
+prompt = '''A shop has 5 flavors and 3 toppings. An order is one flavor, **at most one** topping, and either a cone or a cup. How many different orders are there?'''
+asks = "Count orders = flavor × (topping or no topping) × container."
+answer = "40"
+hints = [
+  "'At most one topping' includes the choice 'no topping'.",
+  "So the topping step has 3 + 1 = 4 options.",
+]
+solution = '''
+- Flavor: 5 options.
+- Topping: 3 toppings **or none**, so 4 options. (The trap is answering 3.)
+- Container: 2 options.
+
+5 × 4 × 2 = **40**.
+'''
+takeaway = "'At most one' / 'optional' adds a 'none' option to that step."
+source = "Original"
+
+[[problem]]
+id = "c03"
+level = 1
+title = "Club officers"
+difficulty = "easy"
+topic = "permutations"
+prompt = '''A club of 10 members elects a president, a vice president and a treasurer. No one can hold two jobs. How many ways can the three jobs be filled?'''
+asks = "Ordered selection of 3 different people from 10 (the jobs are different)."
+answer = "720"
+hints = [
+  "Does order matter? Is 'Ann president, Bob VP' different from 'Bob president, Ann VP'?",
+  "Yes, so fill the jobs one at a time: 10 choices, then 9, then 8.",
+]
+solution = '''
+The jobs are different, so order matters.
+
+President: 10 choices. VP: 9 left. Treasurer: 8 left.
+
+10 × 9 × 8 = **720** = P(10,3).
+'''
+takeaway = "Distinct roles → order matters → P(n,k) = n × (n−1) × ... (k terms)."
+source = "Classic"
+
+[[problem]]
+id = "c04"
+level = 1
+title = "Study group"
+difficulty = "easy"
+topic = "combinations"
+prompt = '''From 10 classmates you pick 3 to join a study group. The group has no roles. How many different groups are possible?'''
+asks = "Unordered selection of 3 people from 10."
+answer = "120"
+hints = [
+  "Compare with picking 3 officers: here ABC and CBA are the same group.",
+  "Take the ordered count 10×9×8 and divide by the 3! orderings of each group.",
+]
+solution = '''
+Ordered picks: 10 × 9 × 8 = 720. But every group of 3 shows up 3! = 6 times in that list (ABC, ACB, BAC, BCA, CAB, CBA).
+
+720 / 6 = **120** = C(10,3).
+'''
+takeaway = "No roles → order doesn't matter → divide the ordered count by k!."
+source = "Classic"
+
+[[problem]]
+id = "c05"
+level = 1
+title = "Rearranging LEVEL"
+difficulty = "easy"
+topic = "repeated letters"
+prompt = '''How many different 5-letter strings can you make by rearranging the letters of LEVEL?'''
+asks = "Distinct arrangements of L, E, V, E, L (two L's, two E's)."
+answer = "30"
+hints = [
+  "If all 5 letters were different there would be 5! = 120.",
+  "Swapping the two L's or the two E's gives the same string. Divide those swaps out.",
+]
+solution = '''
+Pretend the letters are all different: 5! = 120.
+
+Each real string was counted 2! times for the L's and 2! times for the E's.
+
+120 / (2! × 2!) = 120 / 4 = **30**.
+'''
+takeaway = "n! / (repeats! × repeats! ...) for arrangements with identical items."
+source = "Classic"
+
+[[problem]]
+id = "c06"
+level = 1
+title = "Handshakes"
+difficulty = "easy"
+topic = "combinations"
+prompt = '''12 people meet and every pair shakes hands exactly once. How many handshakes happen?'''
+asks = "Number of unordered pairs from 12 people."
+answer = "66"
+hints = [
+  "A handshake is just a pair of people. Does order matter in a pair?",
+  "C(12,2) = 12 × 11 / 2.",
+]
+solution = '''
+Each handshake is one unordered pair: C(12,2) = 12 × 11 / 2 = **66**.
+
+Another way to see it: each person shakes 11 hands, giving 12 × 11 = 132. But each handshake was counted by both people, so divide by 2.
+'''
+takeaway = "Pairs from n = n(n−1)/2. The 'counted twice, divide by 2' idea shows up everywhere."
+source = "Classic"
+
+[[problem]]
+id = "c07"
+level = 1
+title = "Walking the grid"
+difficulty = "medium"
+topic = "combinations"
+prompt = '''You walk on a grid from corner (0,0) to (4,3), moving only one block **right** or one block **up** at a time. How many different shortest routes are there?'''
+asks = "Count the orderings of 4 R moves and 3 U moves."
+answer = "35"
+hints = [
+  "Every route is exactly 7 moves long. How many are R and how many are U?",
+  "A route is decided by which 3 of the 7 moves are 'up'.",
+]
+solution = '''
+Every shortest route uses 4 rights and 3 ups, 7 moves in total. A route = a string like RRURUUR.
+
+Choose which 3 of the 7 positions are U: C(7,3) = 7×6×5 / 6 = **35**.
+'''
+takeaway = "Lattice paths to (a,b) = C(a+b, a). Turn a picture into a string of letters."
+source = "Classic"
+
+[[problem]]
+id = "c08"
+level = 1
+title = "Exactly two women"
+difficulty = "medium"
+topic = "combinations"
+prompt = '''A committee of 5 is chosen from 6 men and 4 women. How many committees have **exactly 2 women**?'''
+asks = "Pick 2 of the 4 women and 3 of the 6 men; count those combined choices."
+answer = "120"
+hints = [
+  "Split it into two independent choices: which women, and which men.",
+  "C(4,2) × C(6,3).",
+]
+solution = '''
+Choose the women: C(4,2) = 6. Choose the men to fill the other 3 seats: C(6,3) = 20.
+
+The choices are independent, so multiply: 6 × 20 = **120**.
+'''
+takeaway = "'Exactly k of a type' → choose from each group separately and multiply."
+source = "Classic"
+
+[[problem]]
+id = "c09"
+level = 1
+title = "At least one woman"
+difficulty = "medium"
+topic = "complement"
+prompt = '''A committee of 4 is chosen from 6 men and 4 women. How many committees include **at least one** woman?'''
+asks = "All committees minus the all-men committees."
+answer = "195"
+hints = [
+  "'At least one' is often easier through the complement.",
+  "Total C(10,4), minus committees with zero women, C(6,4).",
+]
+solution = '''
+All committees: C(10,4) = 210. Committees with no women: C(6,4) = 15.
+
+210 − 15 = **195**.
+
+Trap: "pick one woman (4 ways), then any 3 of the other 9" = 4 × 84 = 336 double counts committees with 2+ women.
+'''
+takeaway = "At least one = total − none. Never 'pick one, then anything' (it double counts)."
+source = "Classic"
+
+[[problem]]
+id = "c10"
+level = 1
+title = "Round table"
+difficulty = "medium"
+topic = "circular permutations"
+prompt = '''6 friends sit around a round table. Two seatings count as the same if one is a rotation of the other. How many different seatings are there?'''
+asks = "Arrangements of 6 people in a circle where rotations are identical."
+answer = "120"
+hints = [
+  "In a row there are 6! = 720 orders. How many rotations of each circle are there?",
+  "Or fix one person's seat; everyone else is then arranged relative to them.",
+]
+solution = '''
+Fix one friend in a seat (this removes the rotations). The other 5 fill the remaining seats in 5! = **120** ways.
+
+Check: 6! / 6 rotations = 720 / 6 = 120.
+'''
+takeaway = "Circular arrangements of n = (n−1)!. Fix one person to kill the symmetry."
+source = "Classic"
+
+[[problem]]
+id = "c11"
+level = 1
+title = "MISSISSIPPI"
+difficulty = "medium"
+topic = "repeated letters"
+prompt = '''How many distinct arrangements of the letters in MISSISSIPPI are there?'''
+asks = "Arrangements of 11 letters: 1 M, 4 I, 4 S, 2 P."
+answer = "34650"
+hints = [
+  "Count each letter: M ×1, I ×4, S ×4, P ×2. Total 11.",
+  "11! / (4! × 4! × 2!).",
+]
+solution = '''
+11 letters: M=1, I=4, S=4, P=2.
+
+11! / (1! · 4! · 4! · 2!) = 39,916,800 / (24 · 24 · 2) = 39,916,800 / 1,152 = **34,650**.
+
+Faster by hand: C(11,4) for the I's × C(7,4) for the S's × C(3,2) for the P's = 330 × 35 × 3 = 34,650.
+'''
+takeaway = "Multinomial = choose positions for each letter type in turn."
+source = "Classic"
+
+[[problem]]
+id = "c12"
+level = 1
+title = "Candy split"
+difficulty = "medium"
+topic = "stars and bars"
+prompt = '''You hand out 10 identical candies to 4 kids. A kid may get zero. How many ways can you do it?'''
+asks = "Number of ways to write 10 = a + b + c + d with each ≥ 0 (order of kids matters)."
+answer = "286"
+hints = [
+  "Line up 10 stars. Use bars to cut them into 4 groups. How many bars?",
+  "10 stars + 3 bars = 13 symbols. Choose where the 3 bars go.",
+]
+solution = '''
+Write the 10 candies as stars and use 3 bars to split them into 4 groups:
+`**|***||*****` means 2, 3, 0, 5.
+
+Every arrangement of 10 stars and 3 bars is one split, so the answer is C(13,3) = 13·12·11/6 = **286**.
+'''
+takeaway = "n identical items into k boxes: C(n+k−1, k−1)."
+source = "Classic"
+
+[[problem]]
+id = "c13"
+level = 1
+title = "Candy split, everyone gets one"
+difficulty = "medium"
+topic = "stars and bars"
+prompt = '''Same as before (10 identical candies, 4 kids), but now **every kid gets at least one** candy. How many ways?'''
+asks = "Solutions to a + b + c + d = 10 with each ≥ 1."
+answer = "84"
+hints = [
+  "Give each kid 1 candy first. How many are left to hand out freely?",
+  "6 candies, 4 kids, zero allowed: C(6+3, 3).",
+]
+solution = '''
+Hand every kid 1 candy up front. That leaves 6 candies to give out with no restriction.
+
+C(6 + 3, 3) = C(9,3) = **84**.
+
+(Same as placing 3 bars in the 9 gaps between 10 stars.)
+'''
+takeaway = "'At least one each' → pre-give one each, then use plain stars and bars."
+source = "Classic"
+
+[[problem]]
+id = "c14"
+level = 1
+title = "Divisible by 3 or 5"
+difficulty = "medium"
+topic = "inclusion-exclusion"
+prompt = '''How many integers from 1 to 100 (inclusive) are divisible by 3 or by 5?'''
+asks = "|multiples of 3| + |multiples of 5| − |multiples of both|."
+answer = "47"
+hints = [
+  "Multiples of 3 up to 100: floor(100/3). Multiples of 5: floor(100/5).",
+  "Multiples of both 3 and 5 are multiples of 15. You counted them twice.",
+]
+solution = '''
+- Multiples of 3: 33.
+- Multiples of 5: 20.
+- Multiples of 15 (counted in both): 6.
+
+33 + 20 − 6 = **47**.
+'''
+takeaway = "|A or B| = |A| + |B| − |A and B|. Subtract the overlap you double counted."
+source = "Classic"
+
+[[problem]]
+id = "c15"
+level = 1
+title = "Subsets with a rule"
+difficulty = "easy"
+topic = "subsets"
+prompt = '''How many subsets of {1, 2, 3, ..., 10} contain the number 1 but **not** the number 2?'''
+asks = "Count subsets where 1 is forced in, 2 is forced out, and the other 8 are free."
+answer = "256"
+hints = [
+  "For each number, a subset makes a yes/no choice.",
+  "1 and 2 are decided. The other 8 numbers each have 2 choices.",
+]
+solution = '''
+Each element is either in or out, a yes/no choice. 1 is forced "in", 2 is forced "out", and the other 8 elements are free.
+
+2^8 = **256**.
+'''
+takeaway = "A set of n things has 2^n subsets (one in/out choice per element)."
+source = "Original"
+
+[[problem]]
+id = "c16"
+level = 1
+title = "Every letter in the wrong envelope"
+difficulty = "hard"
+topic = "derangements"
+prompt = '''4 letters go into 4 addressed envelopes at random, one per envelope. In how many of the 4! = 24 ways does **no** letter end up in its own envelope?'''
+asks = "Count permutations of 4 items with no fixed point (derangements of 4)."
+answer = "9"
+hints = [
+  "Use inclusion-exclusion on 'letter i is in its own envelope'.",
+  "24 − C(4,1)·3! + C(4,2)·2! − C(4,3)·1! + C(4,4)·0!",
+]
+solution = '''
+Inclusion-exclusion over "at least these letters are correct":
+
+24 − 4·6 + 6·2 − 4·1 + 1·1 = 24 − 24 + 12 − 4 + 1 = **9**.
+
+Small derangement numbers to remember: D(1)=0, D(2)=1, D(3)=2, D(4)=9, D(5)=44. Also D(n)/n! → 1/e ≈ 0.368.
+'''
+takeaway = "Derangements: D(n) ≈ n!/e. Recursion D(n) = (n−1)(D(n−1) + D(n−2))."
+source = "Classic (Montmort's problem, 1708)"
+
+[[problem]]
+id = "c17"
+level = 1
+title = "Sitting together"
+difficulty = "medium"
+topic = "permutations"
+prompt = '''5 people, including Ana and Ben, sit in a row of 5 chairs. In how many seatings are Ana and Ben **next to each other**?'''
+asks = "Count row orders of 5 people where A and B are adjacent."
+answer = "48"
+hints = [
+  "Glue Ana and Ben into one block. How many units are you arranging now?",
+  "4 units can be ordered 4! ways, and inside the block there are 2 orders.",
+]
+solution = '''
+Glue Ana+Ben into one block. Now arrange 4 units: 4! = 24.
+
+Inside the block it can be AB or BA: × 2.
+
+24 × 2 = **48**.
+'''
+takeaway = "'Must be together' → glue them into one block, then multiply by the block's internal orders."
+source = "Classic"
+
+[[problem]]
+id = "c18"
+level = 1
+title = "Not sitting together"
+difficulty = "medium"
+topic = "complement"
+prompt = '''Same 5 people in a row. In how many seatings are Ana and Ben **not** next to each other?'''
+asks = "All seatings minus seatings where A and B are adjacent."
+answer = "72"
+hints = [
+  "Use the complement and the previous problem.",
+  "5! − 48.",
+]
+solution = '''
+All seatings: 5! = 120. Seatings with them together: 48.
+
+120 − 48 = **72**.
+
+Check another way: P(adjacent) = 48/120 = 2/5. There are 4 adjacent chair pairs out of C(5,2) = 10 chair pairs, and 4/10 = 2/5. ✓
+'''
+takeaway = "'Not together' = total − together."
+source = "Classic"
+
+[[problem]]
+id = "c19"
+level = 1
+title = "Rectangles on a chessboard"
+difficulty = "hard"
+topic = "combinations"
+prompt = '''How many rectangles (of any size, including squares) can be found on an 8×8 chessboard, using its grid lines as edges?'''
+asks = "Count rectangles = choose 2 vertical grid lines and 2 horizontal grid lines."
+answer = "1296"
+hints = [
+  "How many vertical lines does an 8×8 board have? (Not 8.)",
+  "A rectangle is fixed by picking 2 of the 9 vertical lines and 2 of the 9 horizontal lines.",
+]
+solution = '''
+An 8×8 board has 9 vertical and 9 horizontal grid lines. A rectangle is decided by its left/right edges and its top/bottom edges.
+
+C(9,2) × C(9,2) = 36 × 36 = **1,296**.
+
+(Only squares: 1² + 2² + ... + 8² = 204.)
+'''
+takeaway = "Reframe a shape as choices of its boundaries."
+source = "Classic"
+
+[[problem]]
+id = "c20"
+level = 1
+title = "Full houses"
+difficulty = "hard"
+topic = "card counting"
+prompt = '''How many 5-card poker hands (from a standard 52-card deck) are a **full house**: three cards of one rank and two of another rank?'''
+asks = "Count: rank for the triple × its suits × rank for the pair × its suits."
+answer = "3744"
+hints = [
+  "Pick the rank of the three-of-a-kind, then which 3 of its 4 suits.",
+  "Then pick a different rank for the pair (12 left) and which 2 of its 4 suits.",
+]
+solution = '''
+- Rank for the triple: 13. Suits: C(4,3) = 4.
+- Rank for the pair: 12 (must differ). Suits: C(4,2) = 6.
+
+13 × 4 × 12 × 6 = **3,744**.
+
+Note it's 13 × 12, not C(13,2): "kings full of fives" is different from "fives full of kings", so order matters for the two ranks.
+
+As a probability: 3,744 / C(52,5) = 3,744 / 2,598,960 ≈ 0.144%.
+'''
+takeaway = "Build the hand step by step. Ask whether the two ranks play different roles (here yes)."
+source = "Classic"

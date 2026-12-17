@@ -1,0 +1,132 @@
+# The learning path. Each level has a short lesson you read first.
+# Text is a tiny bit of markdown: blank line = new paragraph, "- " = bullet,
+# **bold**, `code`. Math is written in plain text, e.g. C(5,2) = 10.
+
+[[level]]
+number = 1
+name = "Counting"
+summary = "How many ways? The base of every probability question."
+lesson = '''
+Almost every probability question is secretly a counting question:
+probability = (ways you win) / (ways anything can happen), when every outcome is equally likely. So counting comes first.
+
+**1. Multiply when you make choices in a row.** 3 shirts and 4 pants make 3 × 4 = 12 outfits. Why: for each of the 3 shirts there are 4 separate pants choices, so you're adding 4 three times.
+
+**2. Order matters → permutations.** Gold, silver and bronze among 8 runners: 8 × 7 × 6 = 336. The first spot has 8 options, then 7 people are left, then 6. Written P(8,3) = 8!/5!.
+
+**3. Order doesn't matter → combinations.** Picking 3 of 8 people for a team: each team of 3 got counted 3! = 6 times in the 336 above (ABC, ACB, BAC...), so 336 / 6 = 56. Written C(8,3) = 8!/(3!·5!).
+
+**4. Repeated letters → divide out the repeats.** Arrangements of BOOK: 4! = 24 if the O's were different, but swapping the two O's gives the same word, so 24 / 2! = 12.
+
+**5. Complement: count what you don't want.** "At least one" is usually easier as (all) − (none).
+
+**6. Stars and bars.** Putting n identical things into k boxes: C(n + k − 1, k − 1). 5 identical cookies to 3 kids: C(7,2) = 21. Why: line up 5 stars and 2 bars; every arrangement is one split.
+
+Habit to build: before computing, say out loud **"does order matter?"** and **"can things repeat?"** Those two answers pick the formula.
+'''
+
+[[level]]
+number = 2
+name = "Probability basics"
+summary = "Equally likely outcomes, complements, independence, 'at least one'."
+lesson = '''
+**Classic probability:** P(event) = (favorable outcomes) / (total outcomes), when every outcome is equally likely.
+
+Two dice: there are 6 × 6 = 36 equally likely ordered pairs. A sum of 7 happens 6 ways (1-6, 2-5, 3-4, 4-3, 5-2, 6-1), so P(7) = 6/36 = 1/6. Always treat the dice as **different colors**, even if they look the same. That keeps outcomes equally likely.
+
+**Complement:** P(not A) = 1 − P(A). "At least one six in 4 rolls" = 1 − P(no sixes) = 1 − (5/6)^4 ≈ 0.518.
+
+**Independence:** if one event tells you nothing about the other, P(A and B) = P(A) × P(B). Coin flips are independent. Cards drawn without putting them back are **not**: after one ace leaves, only 3 aces are in 51 cards.
+
+**Union (A or B):** P(A or B) = P(A) + P(B) − P(A and B). You subtract the overlap because you counted it twice.
+
+**Sanity checks to use every time:**
+- Is the answer between 0 and 1?
+- Does a quick extreme case agree? (With 1 roll, "at least one six" should be 1/6.)
+- Did I count ordered outcomes on top and bottom the same way?
+'''
+
+[[level]]
+number = 3
+name = "Conditional probability & Bayes"
+summary = "Updating on information. The #1 topic in quant interviews."
+lesson = '''
+**Conditional probability:** P(A | B) means "the chance of A, given that B happened". Knowing B shrinks the world down to only the outcomes where B is true:
+
+P(A | B) = P(A and B) / P(B)
+
+Concrete: roll one die. Given the roll is even (2, 4, 6), what's the chance it's a 6? The world is now 3 outcomes, one of them is 6 → 1/3.
+
+**Bayes' rule** flips the direction:
+
+P(A | B) = P(B | A) × P(A) / P(B)
+
+**The trick that makes Bayes easy: use 1,000 imaginary people.** A disease hits 1% of people. A test catches 90% of sick people and false-alarms on 5% of healthy people. You test positive. Chance you're sick?
+- 1,000 people → 10 sick, 990 healthy.
+- Sick and positive: 9. Healthy and positive: 5% of 990 ≈ 49.5.
+- P(sick | positive) = 9 / (9 + 49.5) ≈ 15%.
+
+Most people guess 90%. The base rate (only 1% are sick) is what drags it down.
+
+**Law of total probability:** P(B) = P(B | A)·P(A) + P(B | not A)·P(not A). This is just "add up the branches of the tree".
+
+Habit: **draw the tree**, write the numbers on the branches, multiply along a path, then add the paths you care about.
+'''
+
+[[level]]
+number = 4
+name = "Expected value"
+summary = "Averages, linearity, indicators, waiting times. How traders think."
+lesson = '''
+**Expected value** is the long-run average: E[X] = Σ (value × probability).
+
+One die: E = (1+2+3+4+5+6)/6 = 3.5. You'll never roll 3.5, but over 1,000 rolls the average lands very close to it.
+
+**Linearity of expectation** is the superpower: E[X + Y] = E[X] + E[Y], **always**, even if X and Y depend on each other. The sum of 10 dice has expected value 10 × 3.5 = 35, with no need to list outcomes.
+
+**Indicator trick.** To find the expected *number* of things that happen, give each thing a 0/1 variable and add up their probabilities. Example: 100 people throw their hats in a pile and each grabs one at random. Expected number who get their own hat? Each person has a 1/100 chance, so the sum is 100 × 1/100 = 1.
+
+**Waiting times.** If something happens with probability p each try, you wait 1/p tries on average. A six takes 6 rolls on average.
+
+**First-step analysis.** For "how long until..." problems, define E as the answer, then write one equation by looking at what happens on the first step. E.g. flips until the first heads: E = 1 + (1/2)·0 + (1/2)·E → E = 2.
+
+**Why traders care:** a bet is good when its expected profit is positive. A price is "fair" when expected profit is zero. Every market-making question starts here.
+'''
+
+[[level]]
+number = 5
+name = "Classic brainteasers"
+summary = "Famous interview puzzles: think in cases, symmetry and worst cases."
+lesson = '''
+Brainteasers test **how you think under pressure**, not memorized facts. The interviewer cares about the path you take more than the final number.
+
+**Tools that crack most of them:**
+- **Try tiny cases.** 2 lockers, 3 lockers, 4 lockers... then spot the pattern.
+- **Symmetry.** If two outcomes are mirror images, they have equal probability. That often ends the problem with no algebra.
+- **Work backwards.** For games and pirates-style puzzles, solve the last step first.
+- **Worst case.** "Guarantee" means you must survive the unluckiest order of events.
+- **Invariants.** Find something that never changes (a parity, a sum). It tells you what's impossible.
+- **Information counting.** Each weighing on a balance has 3 outcomes, each yes/no test has 2. n tests can tell apart at most 3^n (or 2^n) cases.
+
+In an interview: **say your plan out loud**, start with a small case, and state your answer with a one-line reason.
+'''
+
+[[level]]
+number = 6
+name = "Market making & estimation"
+summary = "Fair value, edge, sizing bets, and Fermi estimates like a trading interview."
+lesson = '''
+Trading interviews turn expected value into **prices**.
+
+**Fair value** = expected payoff. A contract that pays the sum of two dice is worth 7. If someone sells it at 6.5 you buy; at 7.5 you sell.
+
+**Making a market:** you quote a **bid** (the price you'll buy at) and an **ask** (the price you'll sell at) around fair value, e.g. 6.8 @ 7.2. The **spread** (0.4) is your edge for taking risk. Wider spread = safer but fewer trades. If you learn something new, **move your quotes** toward the new fair value.
+
+**Edge and odds.** A bet that pays b-to-1 and wins with probability p has expected profit per $1 of p·b − (1 − p). Break-even probability = 1/(b + 1).
+
+**Kelly sizing** says to bet the fraction f = p − (1 − p)/b of your bankroll. Positive edge → bet. Bigger edge → bet more. Never bet when f ≤ 0.
+
+**Fermi estimates.** Break a big unknown into pieces you can guess: people × fraction × rate. Say each assumption out loud. Being within a factor of 2 is great. Interviewers grade the structure, not the digits.
+
+**Adverse selection.** If someone is eager to trade with you, ask what they know. A fill is information.
+'''

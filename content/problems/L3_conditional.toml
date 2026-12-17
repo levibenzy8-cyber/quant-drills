@@ -1,0 +1,461 @@
+# Level 3: Conditional probability & Bayes. Wording and solutions written for quant-drills.
+
+[[problem]]
+id = "b01"
+level = 3
+title = "Sum is 8, is there a 6?"
+difficulty = "easy"
+topic = "conditioning"
+prompt = '''You roll two dice and a friend tells you the sum is 8. Given that, what is the probability at least one die shows a 6?'''
+asks = "Among the 5 outcomes that sum to 8, the fraction that contain a 6."
+answer = "2/5"
+hints = [
+  "The information shrinks the world to outcomes that sum to 8. List them.",
+  "(2,6), (3,5), (4,4), (5,3), (6,2). Which have a 6?",
+]
+solution = '''
+Given sum = 8, only 5 equally likely outcomes remain: (2,6), (3,5), (4,4), (5,3), (6,2).
+
+Two of them contain a 6, so P = **2/5**.
+
+Compare with P(at least one 6) with no info = 11/36 ≈ 0.31. The information raised it to 0.4.
+'''
+takeaway = "Conditioning = throw away the outcomes that didn't happen, then count again."
+source = "Original"
+
+[[problem]]
+id = "b02"
+level = 3
+title = "It's a face card"
+difficulty = "easy"
+topic = "conditioning"
+prompt = '''A card is drawn and you're told it's a face card (J, Q or K). What is the probability it's a king?'''
+asks = "P(king | face card) = kings / face cards."
+answer = "1/3"
+hints = [
+  "How many face cards are there? How many of them are kings?",
+  "Kings are a subset of face cards, so P(K and face) = P(K).",
+]
+solution = '''
+There are 12 face cards and 4 of them are kings: 4/12 = **1/3**.
+
+Formula check: P(K | face) = P(K and face)/P(face) = (4/52)/(12/52) = 1/3.
+'''
+takeaway = "When A is inside B, P(A | B) = P(A)/P(B)."
+source = "Original"
+
+[[problem]]
+id = "b03"
+level = 3
+title = "At least one boy"
+difficulty = "medium"
+topic = "conditioning"
+prompt = '''A family has two children. Each child is equally likely to be a boy or a girl, independently. You learn that **at least one** is a boy. What is the probability both are boys?'''
+asks = "P(BB | not GG), using the 4 equally likely ordered families."
+answer = "1/3"
+hints = [
+  "List ordered families (older, younger): BB, BG, GB, GG.",
+  "'At least one boy' removes only GG.",
+]
+solution = '''
+The equally likely families are BB, BG, GB, GG. "At least one boy" rules out GG, leaving 3.
+
+Only BB has two boys → **1/3**.
+
+The common wrong answer 1/2 treats "the other child" as a fixed person. But "at least one" doesn't say which child is the boy.
+'''
+takeaway = "Write out ordered cases. 'At least one' info is weaker than info about a specific one."
+source = "Classic (two-child problem)"
+
+[[problem]]
+id = "b04"
+level = 3
+title = "The older one is a boy"
+difficulty = "easy"
+topic = "conditioning"
+prompt = '''Same two-child family, but now you learn the **older** child is a boy. What is the probability both are boys?'''
+asks = "P(BB | older is B)."
+answer = "1/2"
+hints = [
+  "Which of BB, BG, GB, GG have an older boy (first letter B)?",
+  "BB and BG.",
+]
+solution = '''
+Older is a boy leaves BB and BG. One of the two is BB → **1/2**.
+
+This information points at a **specific** child, so it tells you nothing about the other. Compare with the "at least one boy" problem (1/3).
+'''
+takeaway = "Same-sounding info, different answer. Always ask exactly what was revealed."
+source = "Classic"
+
+[[problem]]
+id = "b05"
+level = 3
+title = "Positive test"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''A condition affects 2% of people. A test is positive for 95% of people who have it, and (falsely) positive for 10% of people who don't. A random person tests positive. What is the probability they have the condition? Give 3 decimals.'''
+asks = "P(sick | positive) via Bayes."
+answer = "0.1624"
+hints = [
+  "Imagine 1,000 people. How many are sick? How many of them test positive?",
+  "Positives: 0.95 × 20 = 19 sick ones, and 0.10 × 980 = 98 healthy ones.",
+]
+solution = '''
+1,000 people: 20 sick, 980 healthy.
+- Sick and positive: 19.
+- Healthy and positive: 98.
+
+P(sick | positive) = 19 / (19 + 98) = 19/117 ≈ **0.162**.
+
+Most positives are false alarms because healthy people vastly outnumber sick ones.
+'''
+takeaway = "Bayes = (true positives) / (all positives). Use a big imaginary population."
+source = "Classic (base-rate fallacy)"
+
+[[problem]]
+id = "b06"
+level = 3
+title = "Three doors"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''A prize is behind one of 3 doors. You pick door 1. The host, who **knows** where the prize is and always opens an empty door you didn't pick, opens door 3 (empty). He offers a switch to door 2. If you switch, what is your probability of winning?'''
+asks = "P(prize behind door 2 | host opened door 3), given the host's rule."
+answer = "2/3"
+hints = [
+  "Your first pick is right 1/3 of the time. Does the host's action change that?",
+  "If you were wrong at first (prob 2/3), the host is forced to reveal the only other empty door, so switching wins.",
+]
+solution = '''
+Your first pick is right with probability 1/3, and the host can always open an empty door, so his action doesn't change that.
+
+When you were wrong (2/3 of the time), the prize is behind the one door the host didn't open. Switching wins then.
+
+P(win by switching) = **2/3**.
+
+Intuition pump: with 100 doors where the host opens 98 empty ones, switching wins 99/100.
+'''
+takeaway = "The host's rule is information. Ask 'what would he do in each world?'"
+source = "Classic (Monty Hall problem)"
+
+[[problem]]
+id = "b07"
+level = 3
+title = "Which coin?"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''A bag has one fair coin and one coin with heads on both sides. You pull one at random, flip it, and get heads. What is the probability you're holding the two-headed coin?'''
+asks = "P(two-headed | heads)."
+answer = "2/3"
+hints = [
+  "P(heads | two-headed) = 1. P(heads | fair) = 1/2. Each coin is picked with probability 1/2.",
+  "(1/2 × 1) / (1/2 × 1 + 1/2 × 1/2).",
+]
+solution = '''
+- Two-headed and heads: 1/2 × 1 = 1/2.
+- Fair and heads: 1/2 × 1/2 = 1/4.
+
+P = (1/2) / (1/2 + 1/4) = **2/3**.
+
+Face view: there are 3 equally likely heads faces you could be looking at, and 2 of them belong to the two-headed coin.
+'''
+takeaway = "Posterior ∝ prior × likelihood. Then normalize so the options add to 1."
+source = "Classic"
+
+[[problem]]
+id = "b08"
+level = 3
+title = "Which coin? Three heads"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''Same bag (one fair coin, one two-headed). You pull one at random and flip it **3 times**: heads, heads, heads. What is the probability it's the two-headed coin?'''
+asks = "P(two-headed | HHH)."
+answer = "8/9"
+hints = [
+  "P(HHH | fair) = 1/8.",
+  "(1/2 × 1) / (1/2 × 1 + 1/2 × 1/8).",
+]
+solution = '''
+P = 1 / (1 + 1/8) = 1 / (9/8) = **8/9**.
+
+Each extra head doubles the odds in favor of the two-headed coin: 1:1 → 2:1 → 4:1 → 8:1. Odds 8:1 means a probability of 8/9.
+'''
+takeaway = "Odds form of Bayes: posterior odds = prior odds × likelihood ratio. Repeated evidence multiplies."
+source = "Classic"
+
+[[problem]]
+id = "b09"
+level = 3
+title = "Three cards in a hat"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''A hat holds 3 cards: one red on both sides, one blue on both sides, one red on one side and blue on the other. You draw a card at random and look at one random side: it's red. What is the probability the other side is also red?'''
+asks = "P(card is red/red | visible side is red)."
+answer = "2/3"
+hints = [
+  "Count equally likely red **faces**, not cards.",
+  "There are 3 red faces. On how many of them is the back also red?",
+]
+solution = '''
+There are 3 red faces you could be looking at: 2 on the red/red card, 1 on the mixed card. All are equally likely.
+
+In 2 of those 3, the other side is red → **2/3**.
+
+The tempting 1/2 ("it's one of two cards") ignores that the red/red card is twice as likely to show red.
+'''
+takeaway = "Count the equally likely things you could have observed (faces), not the objects (cards)."
+source = "Classic (Bertrand's box)"
+
+[[problem]]
+id = "b10"
+level = 3
+title = "Which machine made it?"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''Machine A makes 60% of a factory's parts and 2% of its parts are defective. Machine B makes 40% and 5% of its parts are defective. A random part is defective. What is the probability it came from machine B?'''
+asks = "P(B | defective)."
+answer = "0.625"
+hints = [
+  "Per 1,000 parts: how many defective from A? From B?",
+  "A: 600 × 2% = 12. B: 400 × 5% = 20.",
+]
+solution = '''
+Per 1,000 parts: A makes 12 defective, B makes 20.
+
+P(B | defective) = 20 / 32 = **0.625**.
+
+B makes fewer parts, but its higher defect rate wins.
+'''
+takeaway = "Bayes = (one branch) / (sum of all branches that match the evidence)."
+source = "Classic"
+
+[[problem]]
+id = "b11"
+level = 3
+title = "Overall defect rate"
+difficulty = "easy"
+topic = "total probability"
+prompt = '''Same factory: A makes 60% of parts at a 2% defect rate, B makes 40% at a 5% defect rate. What fraction of all parts are defective?'''
+asks = "P(defective) = sum over machines of P(machine) × P(defective | machine)."
+answer = "0.032"
+hints = [
+  "Law of total probability: add up the branches of the tree.",
+  "0.6 × 0.02 + 0.4 × 0.05.",
+]
+solution = '''
+0.6 × 0.02 + 0.4 × 0.05 = 0.012 + 0.020 = **0.032** (3.2%).
+
+This is the denominator you used in the previous Bayes problem.
+'''
+takeaway = "Total probability = weighted average of the conditional rates."
+source = "Classic"
+
+[[problem]]
+id = "b12"
+level = 3
+title = "One trick coin in a thousand"
+difficulty = "hard"
+topic = "Bayes"
+prompt = '''A jar has 1,000 coins: 999 fair and 1 with heads on both sides. You pick a coin at random and flip it 10 times. All 10 are heads. What is the probability you have the two-headed coin? Give 3 decimals.'''
+asks = "P(two-headed | 10 heads)."
+answer = "0.5062"
+hints = [
+  "Prior odds: 1 : 999. Likelihood of 10 heads: 1 vs 1/1024.",
+  "Posterior odds = 1 × 1 : 999 × (1/1024) = 1024 : 999.",
+]
+solution = '''
+Prior odds trick:fair = 1 : 999.
+Likelihood ratio for 10 heads = 1 / (1/1024) = 1024.
+
+Posterior odds = 1024 : 999 → P = 1024 / 2023 ≈ **0.506**.
+
+Ten heads in a row feels like proof. But a trick coin was so rare to begin with that it's still only about a coin flip.
+'''
+takeaway = "Strong evidence vs a tiny prior: multiply them in odds form and see who wins."
+source = "Classic"
+
+[[problem]]
+id = "b13"
+level = 3
+title = "At least one ace"
+difficulty = "medium"
+topic = "conditioning"
+prompt = '''You're dealt 2 cards. Given that **at least one** of them is an ace, what is the probability both are aces?'''
+asks = "P(two aces) / P(at least one ace)."
+answer = "1/33"
+hints = [
+  "Count hands: C(52,2) = 1326. Hands with two aces: C(4,2) = 6.",
+  "Hands with at least one ace = 1326 − C(48,2).",
+]
+solution = '''
+- Two-ace hands: 6.
+- Hands with no ace: C(48,2) = 1,128, so hands with at least one ace = 1,326 − 1,128 = 198.
+
+P = 6 / 198 = **1/33** ≈ 0.030.
+'''
+takeaway = "Conditioning on 'at least one' keeps lots of one-ace hands in the denominator."
+source = "Classic"
+
+[[problem]]
+id = "b14"
+level = 3
+title = "The first card is an ace"
+difficulty = "easy"
+topic = "conditioning"
+prompt = '''You're dealt 2 cards. Given that the **first** card is an ace, what is the probability both are aces?'''
+asks = "P(second card is an ace | first card is an ace)."
+answer = "1/17"
+hints = [
+  "After an ace is gone: 3 aces among 51 cards.",
+  "Compare with the 'at least one ace' problem. Which info is stronger?",
+]
+solution = '''
+3/51 = **1/17** ≈ 0.059, about twice the 1/33 from "at least one ace".
+
+Knowing a **specific** card is an ace is stronger information than "at least one is", just like the two-children puzzles.
+'''
+takeaway = "Specific info vs 'at least one' info: always check which you were given."
+source = "Classic"
+
+[[problem]]
+id = "b15"
+level = 3
+title = "Rain forecast"
+difficulty = "medium"
+topic = "Bayes"
+prompt = '''It rains on 10% of days. On rainy days the forecast said "rain" 90% of the time. On dry days the forecast said "rain" 20% of the time. Today the forecast says "rain". What is the probability it actually rains?'''
+asks = "P(rain | forecast says rain)."
+answer = "1/3"
+hints = [
+  "100 days: 10 rainy, 90 dry.",
+  "'Rain' forecasts: 9 on rainy days, 18 on dry days.",
+]
+solution = '''
+Per 100 days: rainy and forecast 9; dry and forecast 0.2 × 90 = 18.
+
+P(rain | forecast) = 9 / 27 = **1/3**.
+'''
+takeaway = "A 'mostly right' signal on a rare event still produces mostly false alarms."
+source = "Original"
+
+[[problem]]
+id = "b16"
+level = 3
+title = "Two positive tests"
+difficulty = "hard"
+topic = "Bayes"
+prompt = '''Use the earlier test: 2% have the condition, 95% of sick people test positive, 10% of healthy people test positive. A person tests positive **twice** (the two results are independent given their true status). What is the probability they have the condition? Give 3 decimals.'''
+asks = "P(sick | two positives)."
+answer = "0.6481"
+hints = [
+  "P(++ | sick) = 0.95². P(++ | healthy) = 0.10².",
+  "Or: start from the posterior after one positive (19/117) and update again.",
+]
+solution = '''
+- Sick and ++: 0.02 × 0.9025 = 0.01805.
+- Healthy and ++: 0.98 × 0.01 = 0.0098.
+
+P = 0.01805 / (0.01805 + 0.0098) ≈ **0.648**.
+
+Odds view: prior 2:98, each positive multiplies by 9.5 → 2 × 90.25 : 98 = 180.5 : 98 → 0.648.
+'''
+takeaway = "Yesterday's posterior is today's prior. Independent evidence multiplies the odds."
+source = "Original"
+
+[[problem]]
+id = "b17"
+level = 3
+title = "At least one six, big sum?"
+difficulty = "medium"
+topic = "conditioning"
+prompt = '''You roll two dice. Given that at least one die shows a 6, what is the probability the sum is 10 or more?'''
+asks = "Among outcomes with a 6, the fraction with sum ≥ 10."
+answer = "5/11"
+hints = [
+  "How many of the 36 outcomes have at least one 6? (Careful with (6,6).)",
+  "11 outcomes. Which of those sum to 10, 11 or 12?",
+]
+solution = '''
+Outcomes with a 6: 6 + 6 − 1 = 11 (don't count (6,6) twice).
+
+Sum ≥ 10 among those: (6,4), (4,6), (6,5), (5,6), (6,6) → 5.
+
+P = **5/11**.
+'''
+takeaway = "List the reduced world carefully; double counting (6,6) is the classic slip."
+source = "Original"
+
+[[problem]]
+id = "b18"
+level = 3
+title = "A boy born on Tuesday"
+difficulty = "hard"
+topic = "conditioning"
+prompt = '''A family has two children. Each child is independently a boy or girl (1/2 each) and born on any of 7 weekdays (equally likely). You learn that at least one child is **a boy born on a Tuesday**. What is the probability both children are boys?'''
+asks = "P(BB | at least one child is a Tuesday boy), using 14 × 14 equally likely (sex, day) pairs."
+answer = "13/27"
+hints = [
+  "Each child has 14 equally likely types (2 sexes × 7 days). Two children: 196 pairs.",
+  "Pairs with at least one Tuesday-boy: 196 − 13². Of those, count the ones where both are boys.",
+]
+solution = '''
+Each child is one of 14 equally likely types → 196 equally likely families.
+
+- At least one Tuesday-boy: 196 − 13 × 13 = 27.
+- Both boys and at least one Tuesday-boy: boy-boy pairs (7 × 7 = 49) minus those with no Tuesday boy (6 × 6 = 36) = 13.
+
+P = **13/27** ≈ 0.48.
+
+It's between 1/3 ("at least one boy") and 1/2 ("this specific child is a boy"). The more specific the detail, the closer the info is to pointing at one particular child.
+'''
+takeaway = "Odd-looking details matter in conditioning. Count the equally likely cases."
+source = "Classic (Gary Foshee's puzzle, 2010)"
+
+[[problem]]
+id = "b19"
+level = 3
+title = "Draw red again"
+difficulty = "hard"
+topic = "Bayes"
+prompt = '''Urn A has 3 red and 1 blue ball. Urn B has 1 red and 3 blue. You pick an urn at random and draw a ball: it's red. You put it back and draw again from the **same** urn. What is the probability the second ball is red?'''
+asks = "P(second red | first red) = P(both red) / P(first red)."
+answer = "5/8"
+hints = [
+  "After the red draw, update which urn you think you have: P(A | red) = ?",
+  "P(A | red) = 3/4. Then P(red next) = 3/4 × 3/4 + 1/4 × 1/4.",
+]
+solution = '''
+Update first: P(A | red) = (1/2 · 3/4) / (1/2 · 3/4 + 1/2 · 1/4) = 3/4.
+
+Predict: P(red) = 3/4 × 3/4 + 1/4 × 1/4 = 9/16 + 1/16 = **5/8**.
+
+Without the update it would be 1/2. The first draw is evidence about the urn, so the draws are **not** independent, even with replacement.
+'''
+takeaway = "Update your belief about the hidden state, then predict with the updated belief."
+source = "Original"
+
+[[problem]]
+id = "b20"
+level = 3
+title = "The host who guesses"
+difficulty = "hard"
+topic = "Bayes"
+prompt = '''Three doors, one prize. You pick door 1. This time the host does **not** know where the prize is: he opens door 2 or door 3 at random, and it happens to be empty. If you switch to the other closed door, what is your probability of winning?'''
+asks = "P(prize behind the other closed door | random host opened an empty door)."
+answer = "1/2"
+hints = [
+  "Now the host could have revealed the prize. Seeing an empty door is evidence.",
+  "Cases: prize at 1, 2 or 3 (1/3 each). The host opens door 2 or 3 (1/2 each). Keep the cases where the opened door is empty.",
+]
+solution = '''
+Six equally likely (prize, door opened) cases, each 1/6:
+- Prize 1, opens 2: empty ✓. Prize 1, opens 3: empty ✓.
+- Prize 2, opens 2: prize shown ✗. Prize 2, opens 3: empty ✓ (switching wins).
+- Prize 3, opens 2: empty ✓ (switching wins). Prize 3, opens 3: ✗.
+
+4 cases survive. Switching wins in 2 → **1/2**.
+
+Same doors, same empty door as Monty Hall, different answer. The **host's rule** is what changes the probabilities.
+'''
+takeaway = "Probability depends on how information was generated, not just what you saw."
+source = "Classic (the 'Monty Fall' variant, Rosenthal 2008)"

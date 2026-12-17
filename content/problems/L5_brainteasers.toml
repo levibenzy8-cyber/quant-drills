@@ -1,0 +1,446 @@
+# Level 5: Classic brainteasers. These are famous public puzzles; the wording
+# and explanations here are written for quant-drills.
+
+[[problem]]
+id = "t01"
+level = 5
+title = "100 lockers"
+difficulty = "easy"
+topic = "small cases"
+prompt = '''A hallway has 100 closed lockers. Student 1 toggles every locker, student 2 toggles every 2nd locker, student 3 every 3rd, ..., student 100 toggles locker 100. "Toggle" means open it if closed, close it if open. How many lockers are open at the end?'''
+asks = "How many numbers 1..100 get toggled an odd number of times?"
+answer = "10"
+hints = [
+  "Locker n is toggled once for every divisor of n.",
+  "Which numbers have an odd number of divisors? Divisors come in pairs (d, n/d)...",
+]
+solution = '''
+Locker n is toggled once per divisor of n. Divisors pair up (d, n/d), so the count is even, **unless** d = n/d, which happens only when n is a perfect square.
+
+Perfect squares up to 100: 1, 4, 9, ..., 100 → **10** lockers open.
+'''
+takeaway = "Pair things up. The unpaired leftovers (here, squares) are the answer."
+source = "Classic"
+
+[[problem]]
+id = "t02"
+level = 5
+title = "25 horses"
+difficulty = "medium"
+topic = "elimination"
+prompt = '''You have 25 horses and a track that races 5 at a time. You have no stopwatch, only the finishing order of each race. What is the minimum number of races needed to guarantee you find the 3 fastest horses?'''
+asks = "Fewest 5-horse races that always identify the top 3."
+answer = "7"
+hints = [
+  "Start with 5 races of 5 so every horse runs once. Then race the 5 winners.",
+  "After 6 races, list which horses could still be top 3. There are only 5 candidates.",
+]
+solution = '''
+1. Races 1–5: every horse runs once.
+2. Race 6: the 5 group winners. Call their groups A, B, C, D, E in finishing order. A1 is the fastest horse overall.
+3. Who could still be 2nd or 3rd? A2, A3 (from A's group), B1, B2 (B1 lost only to A1), and C1. D and E horses are out because D1 already has 3 faster horses ahead of it.
+
+Race 7: A2, A3, B1, B2, C1. The top 2 are overall #2 and #3.
+
+Total: **7**.
+'''
+takeaway = "After each step, eliminate everything that provably can't win. Then count what's left."
+source = "Classic"
+
+[[problem]]
+id = "t03"
+level = 5
+title = "Burning ropes"
+difficulty = "easy"
+topic = "timing"
+prompt = '''Two ropes each take exactly 60 minutes to burn, but they burn unevenly (half a rope does **not** take 30 minutes). At time 0 you light rope A at **both** ends and rope B at **one** end. The moment A finishes, you light B's other end. How many minutes after time 0 does B finish?'''
+asks = "Total time when B is burned from one end, then both ends."
+answer = "45"
+hints = [
+  "Burning from both ends halves the time, no matter how uneven the rope is.",
+  "When A finishes (30 min), B has 30 minutes of burn left. Lighting the other end halves that.",
+]
+solution = '''
+- Rope A, lit at both ends, finishes in 30 minutes. The two flames always meet after half the total burn time.
+- By then B has burned for 30 minutes from one end, so it has 30 minutes of burn left. Lighting its other end finishes that in 15.
+
+30 + 15 = **45** minutes.
+'''
+takeaway = "Lighting both ends halves the time, regardless of how uneven the rope is."
+source = "Classic"
+
+[[problem]]
+id = "t04"
+level = 5
+title = "Two eggs, 100 floors"
+difficulty = "hard"
+topic = "worst case"
+prompt = '''You have 2 identical eggs and a 100-floor building. Eggs break if dropped from floor F or higher, and survive below F. A broken egg can't be reused. What is the minimum number of drops that **guarantees** you find F in the worst case?'''
+asks = "Smallest worst-case number of drops to find the threshold floor with 2 eggs."
+answer = "14"
+hints = [
+  "If the first egg breaks, the second must go floor by floor through the gap.",
+  "With at most k drops, drop the first egg at floor k, then k + (k−1), then + (k−2)... You need k + (k−1) + ... + 1 ≥ 100.",
+]
+solution = '''
+Suppose you're allowed k drops. Drop egg 1 at floor k. If it breaks, test floors 1..k−1 one by one with egg 2: k drops total.
+
+If it survives, you have k−1 drops left, so jump up by k−1, then k−2, and so on. You can cover k + (k−1) + ... + 1 = k(k+1)/2 floors.
+
+Smallest k with k(k+1)/2 ≥ 100: k = 14 (14·15/2 = 105). Answer **14**.
+'''
+takeaway = "Balance the worst case: every branch should cost the same number of drops."
+source = "Classic"
+
+[[problem]]
+id = "t05"
+level = 5
+title = "Nine coins, one heavy"
+difficulty = "medium"
+topic = "information"
+prompt = '''You have 9 coins. One is slightly heavier, the rest are identical. Using a balance scale, what is the minimum number of weighings that guarantees you find the heavy coin?'''
+asks = "Fewest balance weighings to identify 1 heavy coin among 9."
+answer = "2"
+hints = [
+  "A weighing has 3 outcomes: left heavy, right heavy, balanced.",
+  "Split into 3 groups of 3.",
+]
+solution = '''
+Weigh 3 vs 3. If one side is heavy, the coin is in those 3. If they balance, it's in the 3 left off. Then weigh 1 vs 1 from that group the same way.
+
+**2** weighings. Information view: each weighing has 3 outcomes, and 3² = 9 ≥ 9 possibilities. One weighing (3 outcomes) can't separate 9 cases.
+'''
+takeaway = "n tests with m outcomes each can distinguish at most m^n cases. Split into 3, not 2."
+source = "Classic"
+
+[[problem]]
+id = "t06"
+level = 5
+title = "Night bridge"
+difficulty = "medium"
+topic = "optimization"
+prompt = '''Four people must cross a bridge at night with one flashlight. At most two can cross at a time, and anyone crossing needs the flashlight. They take 1, 2, 5 and 10 minutes; a pair moves at the slower person's speed. What is the minimum total time for all four to cross?'''
+asks = "Fastest schedule to get 1, 2, 5, 10 across."
+answer = "17"
+hints = [
+  "The obvious plan (1 escorts everyone) takes 19. Can 5 and 10 cross together?",
+  "Send 1+2, 1 back, 5+10, 2 back, 1+2.",
+]
+solution = '''
+1. 1 + 2 cross: 2 min
+2. 1 returns: 1 min
+3. 5 + 10 cross: 10 min
+4. 2 returns: 2 min
+5. 1 + 2 cross: 2 min
+
+Total **17**. The key is pairing the two slow people so you only pay 10 once.
+'''
+takeaway = "Group the expensive items together so their cost is paid once."
+source = "Classic"
+
+[[problem]]
+id = "t07"
+level = 5
+title = "One poisoned bottle"
+difficulty = "hard"
+topic = "binary encoding"
+prompt = '''One of 1,000 bottles is poisoned. Poison takes 24 hours to show, and you have exactly 24 hours, so you get **one round** of testing. A tester can sip from as many bottles as you like. What is the minimum number of testers that guarantees you identify the poisoned bottle?'''
+asks = "Fewest yes/no testers whose combined results single out 1 of 1,000 bottles."
+answer = "10"
+hints = [
+  "Each tester ends up 'sick' or 'fine': 1 bit. How many bits do you need?",
+  "Number the bottles in binary. Tester i drinks from every bottle whose bit i is 1.",
+]
+solution = '''
+Write each bottle number in binary (10 bits is enough since 2^10 = 1024 ≥ 1000). Tester i sips every bottle with a 1 in bit i. The pattern of sick testers spells out the poisoned bottle's number in binary.
+
+9 testers give only 512 patterns, which isn't enough. Answer **10**.
+'''
+takeaway = "k yes/no outcomes encode 2^k cases. Think in binary."
+source = "Classic"
+
+[[problem]]
+id = "t08"
+level = 5
+title = "Clock angle at 3:15"
+difficulty = "easy"
+topic = "careful arithmetic"
+prompt = '''What is the angle, in degrees, between the hour and minute hands of a clock at 3:15?'''
+asks = "Angle between hands, accounting for the hour hand moving during the hour."
+answer = "7.5"
+hints = [
+  "The minute hand is at 90°. Is the hour hand exactly at 3 (90°)?",
+  "The hour hand moves 0.5° per minute.",
+]
+solution = '''
+Minute hand: 15 min × 6°/min = 90°.
+Hour hand: 3 × 30° + 15 × 0.5° = 97.5°.
+
+Angle = **7.5°**. The trap answer is 0, which forgets the hour hand keeps moving.
+'''
+takeaway = "Check every moving part. Interviewers love answers that 'look like zero'."
+source = "Classic"
+
+[[problem]]
+id = "t09"
+level = 5
+title = "Zeros at the end of 100!"
+difficulty = "medium"
+topic = "number theory"
+prompt = '''How many zeros are at the end of 100! (100 factorial)?'''
+asks = "How many times 10 = 2 × 5 divides 100!, which equals the number of 5s in its factorization."
+answer = "24"
+hints = [
+  "Each trailing zero needs a 2 and a 5. There are plenty of 2s, so count 5s.",
+  "Multiples of 5 give one 5 each; multiples of 25 give an extra one.",
+]
+solution = '''
+Count factors of 5:
+- Multiples of 5 up to 100: 20.
+- Multiples of 25 (an extra 5 each): 4.
+
+20 + 4 = **24**.
+'''
+takeaway = "Trailing zeros of n! = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ..."
+source = "Classic"
+
+[[problem]]
+id = "t10"
+level = 5
+title = "Overlapping clock hands"
+difficulty = "medium"
+topic = "relative speed"
+prompt = '''Starting at 12:00 and going up to (but not including) the next 12:00, how many times do the hour and minute hands point in exactly the same direction?'''
+asks = "Number of times the minute hand laps the hour hand in 12 hours, counting 12:00."
+answer = "11"
+hints = [
+  "In 12 hours the minute hand goes around 12 times and the hour hand once.",
+  "So the minute hand gains 11 full laps.",
+]
+solution = '''
+The minute hand makes 12 revolutions, the hour hand 1. Relative to the hour hand, the minute hand gains 11 laps, and each lap is one overlap.
+
+**11** (at 12:00, about 1:05, 2:11, ..., about 10:55). There is no overlap between 11 and 12 except at 12:00 itself.
+'''
+takeaway = "Use relative speed: count laps gained."
+source = "Classic"
+
+[[problem]]
+id = "t11"
+level = 5
+title = "Last digit of 7^100"
+difficulty = "medium"
+topic = "patterns"
+prompt = '''What is the last digit of 7^100?'''
+asks = "7^100 mod 10."
+answer = "1"
+hints = [
+  "Compute last digits of 7^1, 7^2, 7^3, 7^4, ... and look for a cycle.",
+  "7, 9, 3, 1, 7, 9, ... The cycle has length 4.",
+]
+solution = '''
+Last digits of powers of 7: 7, 9, 3, 1, then it repeats every 4.
+
+100 is a multiple of 4, so 7^100 ends in **1**.
+'''
+takeaway = "Last digits of powers cycle. Find the cycle length, then reduce the exponent."
+source = "Classic"
+
+[[problem]]
+id = "t12"
+level = 5
+title = "Pirates and gold"
+difficulty = "hard"
+topic = "backward induction"
+prompt = '''5 pirates, ranked 1 (most senior) to 5, split 100 gold coins. The most senior pirate still alive proposes a split. Everyone votes, the proposer included. If **at least half** vote yes, it passes; otherwise the proposer is thrown overboard and the next pirate proposes. Pirates are perfectly logical, want to stay alive first and get gold second, and vote no if they'd get the same either way. How many coins does pirate 1 keep?'''
+asks = "Pirate 1's share in the equilibrium found by backward induction."
+answer = "98"
+hints = [
+  "Start with 2 pirates (4 and 5). Then solve 3, then 4, then 5.",
+  "Each proposer buys the cheapest votes: pirates who would get 0 in the next round take 1 coin.",
+]
+solution = '''
+Work backward (shares listed for pirates 1, 2, 3, 4, 5):
+- 2 left (4, 5): pirate 4 votes yes alone, which is half. Split: 4 gets 100, 5 gets 0.
+- 3 left: pirate 3 needs 1 more vote. Pirate 5 gets 0 otherwise, so 1 coin buys him. (3: 99, 4: 0, 5: 1)
+- 4 left: pirate 2 needs 1 more vote. Pirate 4 gets 0 otherwise, so 1 coin. (2: 99, 3: 0, 4: 1, 5: 0)
+- 5 left: pirate 1 needs 2 more votes. Pirates 3 and 5 get 0 otherwise, so 1 coin each.
+
+Pirate 1 keeps **98**.
+'''
+takeaway = "Backward induction: solve the smallest game first, then each bigger one uses the last."
+source = "Classic (pirate game)"
+
+[[problem]]
+id = "t13"
+level = 5
+title = "Ants on a stick"
+difficulty = "medium"
+topic = "symmetry"
+prompt = '''Ten ants are placed at random points on a 1-meter stick, each facing left or right at random. They all walk at 1 cm/second. When two ants meet they both turn around. An ant falls off when it reaches an end. What is the **longest** possible time, in seconds, before every ant has fallen off?'''
+asks = "Worst-case time until all ants leave the stick."
+answer = "100"
+hints = [
+  "Two ants bouncing off each other look exactly like two ants passing through each other.",
+  "So each 'ant' just walks straight. The longest walk is the full stick.",
+]
+solution = '''
+If two ants bounce, swap their labels and it looks like they walked through each other. So the set of positions behaves as if every ant walks straight with no collisions.
+
+The longest straight walk is 100 cm at 1 cm/s → **100** seconds.
+'''
+takeaway = "When the objects are identical, collisions = passing through. Ignore the labels."
+source = "Classic"
+
+[[problem]]
+id = "t14"
+level = 5
+title = "Hats in a line"
+difficulty = "hard"
+topic = "parity"
+prompt = '''100 prisoners stand in a line, each wearing a red or blue hat. Each sees every hat in front of them but not their own or those behind. Starting from the back, each says "red" or "blue" out loud (everyone hears). They may agree on a strategy beforehand. What is the maximum number of prisoners that can be **guaranteed** to say their own hat color?'''
+asks = "Best guaranteed number of correct calls with a shared strategy."
+answer = "99"
+hints = [
+  "The person at the back can't learn anything about their own hat. Use them to send information.",
+  "Back person says 'red' if they see an even number of red hats, 'blue' if odd.",
+]
+solution = '''
+The back prisoner announces the **parity** of red hats they see ("red" = even). They're right only by luck.
+
+Each next prisoner knows that parity, sees the hats ahead, and has heard every answer behind them (all correct). So they can work out their own color exactly.
+
+Guaranteed: **99**.
+'''
+takeaway = "Parity (even/odd) is one bit that can carry a lot of information."
+source = "Classic"
+
+[[problem]]
+id = "t15"
+level = 5
+title = "Numbering pages"
+difficulty = "medium"
+topic = "careful counting"
+prompt = '''A book's pages are numbered 1 to 200. How many digits are printed in total?'''
+asks = "Total digits used to write 1, 2, ..., 200."
+answer = "492"
+hints = [
+  "Split into 1-digit, 2-digit and 3-digit page numbers.",
+  "9 one-digit pages, 90 two-digit pages, 101 three-digit pages.",
+]
+solution = '''
+- Pages 1–9: 9 × 1 = 9
+- Pages 10–99: 90 × 2 = 180
+- Pages 100–200: 101 × 3 = 303
+
+Total **492**. Watch the fencepost: 100 to 200 is 101 pages, not 100.
+'''
+takeaway = "Fencepost check: from a to b inclusive is b − a + 1 items."
+source = "Classic"
+
+[[problem]]
+id = "t16"
+level = 5
+title = "Socks in the dark"
+difficulty = "medium"
+topic = "pigeonhole"
+prompt = '''A drawer has 10 black and 10 white socks. In the dark, how many socks must you take to **guarantee** a pair of **black** socks?'''
+asks = "Worst-case number of draws to be sure of 2 black socks."
+answer = "12"
+hints = [
+  "Worst case: what's the unluckiest order?",
+  "You could pull all 10 white socks first.",
+]
+solution = '''
+Worst case: all 10 white socks come first, then 2 black. 10 + 2 = **12**.
+
+(Any matching pair needs only 3: with 2 colors, 3 socks must contain a pair. That's the pigeonhole principle.)
+'''
+takeaway = "'Guarantee' = assume the worst possible order."
+source = "Classic"
+
+[[problem]]
+id = "t17"
+level = 5
+title = "First to flip heads"
+difficulty = "medium"
+topic = "recursion"
+prompt = '''You and a friend take turns flipping a fair coin, you first. The first person to flip heads wins. What is the probability you win?'''
+asks = "P(first player wins an alternating first-heads game)."
+answer = "2/3"
+hints = [
+  "Let p = P(you win). You win immediately with 1/2.",
+  "If you both flip tails (prob 1/4), the game restarts exactly as before.",
+]
+solution = '''
+p = 1/2 + (1/4)p → (3/4)p = 1/2 → p = **2/3**.
+
+The restart trick ("the situation after two tails looks exactly like the start") works in many games.
+'''
+takeaway = "If a game resets to its start, write p = (win now) + P(reset) · p."
+source = "Classic"
+
+[[problem]]
+id = "t18"
+level = 5
+title = "Party handshakes"
+difficulty = "hard"
+topic = "pigeonhole"
+prompt = '''You and your spouse go to a party with 4 other couples (10 people). Some people shake hands; nobody shakes their own hand or their spouse's hand, and no pair shakes twice. Afterwards you ask the 9 others how many hands they shook, and all 9 answers are different. How many hands did **your spouse** shake?'''
+asks = "Your spouse's handshake count, from the structure of the 9 different answers."
+answer = "4"
+hints = [
+  "Possible counts are 0..8, and there are 9 different answers, so each value appears exactly once.",
+  "The person who shook 8 shook everyone except their spouse. So who is their spouse?",
+]
+solution = '''
+The 9 answers must be 0, 1, ..., 8.
+
+The "8" person shook hands with everyone except their spouse, so their spouse must be the "0". Remove that couple; everyone else loses exactly 1 handshake. Repeat: 7 pairs with 1, 6 with 2, 5 with 3.
+
+The only one left unpaired among the 9 is the "4", and that has to be your spouse: **4**.
+'''
+takeaway = "Pair the extremes, remove them, and repeat (peeling)."
+source = "Classic (Halmos handshake problem)"
+
+[[problem]]
+id = "t19"
+level = 5
+title = "The heavy bag"
+difficulty = "medium"
+topic = "encoding"
+prompt = '''You have 10 bags of coins. Nine bags hold 10-gram coins; one bag holds 11-gram coins. You take 1 coin from bag 1, 2 coins from bag 2, ..., 10 coins from bag 10, and weigh them all together once on a digital scale. The total is 553 grams. Which bag holds the heavy coins?'''
+asks = "Decode the bag number from the extra weight."
+answer = "3"
+hints = [
+  "If every coin were 10 g, what would 1 + 2 + ... + 10 coins weigh?",
+  "Each heavy coin adds 1 g. How many extra grams are there?",
+]
+solution = '''
+55 coins × 10 g = 550 g if all were normal. Extra = 3 g, so there are 3 heavy coins, and they came from bag **3**.
+'''
+takeaway = "Give each option a different 'signature' so one measurement decodes it."
+source = "Classic"
+
+[[problem]]
+id = "t20"
+level = 5
+title = "The last seat on the plane"
+difficulty = "hard"
+topic = "symmetry"
+prompt = '''100 passengers board a 100-seat plane one at a time, each with an assigned seat. The first passenger lost their ticket and sits in a uniformly random seat. Each later passenger sits in their own seat if it's free, otherwise in a random free seat. What is the probability the last passenger gets their own seat?'''
+asks = "P(seat 100 is free when the last passenger boards)."
+answer = "1/2"
+hints = [
+  "Try 2 passengers, then 3. What do you notice?",
+  "The process ends as soon as someone picks seat 1 or seat 100. Which is picked first is a fair coin.",
+]
+solution = '''
+Every displaced passenger picks randomly, and at each such moment seat 1 and seat 100 are equally likely to be chosen. Once seat 1 is taken, everyone else gets their own seat, including the last. Once seat 100 is taken, the last passenger loses.
+
+By symmetry it's a 50/50 race → **1/2**.
+
+Small-case check: with 2 passengers, the first picks seat 1 or 2 with 1/2 each. ✓
+'''
+takeaway = "Find the two outcomes that decide everything, and check if they're symmetric."
+source = "Classic"

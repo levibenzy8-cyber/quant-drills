@@ -1,0 +1,443 @@
+# Level 4: Expected value. Wording and solutions written for quant-drills.
+
+[[problem]]
+id = "e01"
+level = 4
+title = "Pay $3 to roll"
+difficulty = "easy"
+topic = "fair price"
+prompt = '''You pay $3 to roll a die and then receive the number shown, in dollars. What is your expected **profit** per game?'''
+asks = "E[payout] − cost."
+answer = "0.5"
+hints = [
+  "Expected payout of one die = (1+2+...+6)/6.",
+  "3.5 − 3.",
+]
+solution = '''
+E[payout] = 21/6 = 3.5. Profit = 3.5 − 3 = **$0.50** per game.
+
+The fair price (zero expected profit) would be $3.50.
+'''
+takeaway = "Fair price = expected payout. Profit = expected payout − price."
+source = "Classic"
+
+[[problem]]
+id = "e02"
+level = 4
+title = "Sum of four dice"
+difficulty = "easy"
+topic = "linearity"
+prompt = '''You roll 4 dice. What is the expected value of their sum?'''
+asks = "E[sum] using linearity."
+answer = "14"
+hints = [
+  "You don't need the distribution of the sum.",
+  "E[sum] = sum of E[each die] = 4 × 3.5.",
+]
+solution = '''
+By linearity, E[X₁ + X₂ + X₃ + X₄] = 4 × 3.5 = **14**.
+
+No need to list 1,296 outcomes.
+'''
+takeaway = "Linearity: the expectation of a sum is the sum of expectations. Always."
+source = "Classic"
+
+[[problem]]
+id = "e03"
+level = 4
+title = "How many sixes?"
+difficulty = "easy"
+topic = "indicators"
+prompt = '''You roll a die 30 times. What is the expected number of sixes?'''
+asks = "Sum of 30 indicator variables, each with mean 1/6."
+answer = "5"
+hints = [
+  "Let Iₖ = 1 if roll k is a six, else 0. E[Iₖ] = ?",
+  "30 × 1/6.",
+]
+solution = '''
+Each roll contributes 1/6 of a six on average. 30 × 1/6 = **5**.
+'''
+takeaway = "Expected count = sum of the probabilities of each item happening."
+source = "Classic"
+
+[[problem]]
+id = "e04"
+level = 4
+title = "Waiting for a 5 or 6"
+difficulty = "easy"
+topic = "waiting time"
+prompt = '''You roll a die until you get a 5 or a 6. What is the expected number of rolls (including the last one)?'''
+asks = "Mean of a geometric distribution with success probability 1/3."
+answer = "3"
+hints = [
+  "Success probability per roll = 2/6.",
+  "Expected waiting time = 1/p.",
+]
+solution = '''
+p = 1/3 per roll, so the expected number of rolls = 1/p = **3**.
+
+First-step check: E = 1 + (2/3)E → E/3 = 1 → E = 3.
+'''
+takeaway = "Geometric waiting time: 1/p."
+source = "Classic"
+
+[[problem]]
+id = "e05"
+level = 4
+title = "Waiting for HH"
+difficulty = "medium"
+topic = "first-step analysis"
+prompt = '''You flip a fair coin until you get two heads in a row (HH). What is the expected number of flips?'''
+asks = "Expected flips until the pattern HH first appears."
+answer = "6"
+hints = [
+  "Use states: S0 = no progress, S1 = last flip was H. Let a and b be the expected flips left from each.",
+  "a = 1 + ½b + ½a, b = 1 + ½·0 + ½a.",
+]
+solution = '''
+Let a = expected flips from scratch, b = expected flips after one H.
+- a = 1 + ½b + ½a (flip: H takes you to S1, T keeps you at S0)
+- b = 1 + ½·0 + ½a (H finishes, T sends you back to scratch)
+
+From the first: a = 2 + b. Plug into the second: b = 1 + ½(2 + b) → b = 4, a = **6**.
+'''
+takeaway = "Set up one equation per state, from 'what happens on the next flip'."
+source = "Classic"
+
+[[problem]]
+id = "e06"
+level = 4
+title = "Waiting for HT"
+difficulty = "medium"
+topic = "first-step analysis"
+prompt = '''You flip a fair coin until you see heads immediately followed by tails (HT). What is the expected number of flips?'''
+asks = "Expected flips until the pattern HT first appears."
+answer = "4"
+hints = [
+  "Once you have an H, a T finishes you, and another H keeps you in the same state.",
+  "Wait for the first H (2 flips on average), then wait for the first T (2 more).",
+]
+solution = '''
+Wait for the first H: 2 flips on average. After that you never lose progress, because extra H's keep you "one T away". Wait for a T: 2 more.
+
+2 + 2 = **4**.
+
+Why HH takes longer (6): a T after H **destroys** your progress for HH, but for HT nothing ever does.
+'''
+takeaway = "Patterns that overlap with themselves (HH) take longer to appear than ones that don't (HT)."
+source = "Classic (Penney's-game style)"
+
+[[problem]]
+id = "e07"
+level = 4
+title = "One reroll"
+difficulty = "medium"
+topic = "optimal stopping"
+prompt = '''You roll a die and are paid its value in dollars. After seeing the first roll, you may reroll once, but then you must take the second roll. With the best strategy, what is the game worth?'''
+asks = "Expected payout under the optimal keep/reroll rule."
+answer = "4.25"
+hints = [
+  "If you reroll, you expect 3.5. Which first rolls should you keep?",
+  "Keep 4, 5, 6; reroll 1, 2, 3.",
+]
+solution = '''
+A reroll is worth 3.5, so keep anything above 3.5 (4, 5, 6) and reroll 1, 2, 3.
+
+E = (1/2) × average(4,5,6) + (1/2) × 3.5 = 0.5 × 5 + 0.5 × 3.5 = **4.25**.
+'''
+takeaway = "Optimal stopping: compare what you have with the value of continuing. Work backward."
+source = "Classic"
+
+[[problem]]
+id = "e08"
+level = 4
+title = "Two rerolls"
+difficulty = "hard"
+topic = "optimal stopping"
+prompt = '''Same game, but you may roll up to 3 times total. You keep the last roll you make. With the best strategy, what is the game worth? Give 3 decimals.'''
+asks = "Value of the game with up to 2 rerolls, under optimal play."
+answer = "14/3"
+hints = [
+  "From the previous problem: with one roll left after this one, the game is worth 4.25.",
+  "On the first roll, keep only rolls above 4.25 (5 or 6).",
+]
+solution = '''
+Work backward:
+- Last roll: worth 3.5.
+- Two rolls left: worth 4.25 (keep 4+).
+- Three rolls left: keep only if > 4.25, so keep 5 or 6:
+
+E = (2/6) × 5.5 + (4/6) × 4.25 = 11/6 + 17/6 = 28/6 = **4.667**.
+'''
+takeaway = "Each extra option raises the bar for stopping. Backward induction gives the thresholds."
+source = "Classic"
+
+[[problem]]
+id = "e09"
+level = 4
+title = "Expected maximum of two dice"
+difficulty = "medium"
+topic = "distribution"
+prompt = '''You roll two dice. What is the expected value of the **larger** number? Give 3 decimals.'''
+asks = "E[max(X, Y)] for two dice."
+answer = "161/36"
+hints = [
+  "P(max = k) = (k² − (k−1)²)/36 = (2k − 1)/36.",
+  "E = Σ k(2k − 1)/36 for k = 1..6.",
+]
+solution = '''
+P(max = k) = (2k − 1)/36. So
+
+E = (1·1 + 2·3 + 3·5 + 4·7 + 5·9 + 6·11)/36 = (1 + 6 + 15 + 28 + 45 + 66)/36 = 161/36 ≈ **4.472**.
+
+Sanity: it's above 3.5 (taking a max helps) and below 6.
+'''
+takeaway = "For max/min: get P(max ≤ k) first, then differences give P(max = k)."
+source = "Classic"
+
+[[problem]]
+id = "e10"
+level = 4
+title = "Matching decks"
+difficulty = "medium"
+topic = "indicators"
+prompt = '''Two well-shuffled 52-card decks are turned over one card at a time, side by side. A "match" is when both decks show the exact same card at the same position. What is the expected number of matches?'''
+asks = "Sum over 52 positions of P(match at that position)."
+answer = "1"
+hints = [
+  "Indicator for each position. What is P(match at position k)?",
+  "Whatever card deck 1 shows, deck 2 has a 1/52 chance of showing the same one.",
+]
+solution = '''
+At each of the 52 positions, P(match) = 1/52. By linearity:
+
+52 × 1/52 = **1**.
+
+The matches are not independent, but linearity doesn't care. The answer is 1 for any deck size.
+'''
+takeaway = "Indicators + linearity solve 'expected number of...' problems without independence."
+source = "Classic (matching problem)"
+
+[[problem]]
+id = "e11"
+level = 4
+title = "Seeing every face"
+difficulty = "medium"
+topic = "coupon collector"
+prompt = '''You roll a die until every face 1–6 has appeared at least once. What is the expected number of rolls? Give 1 decimal.'''
+asks = "Coupon collector expectation with 6 coupons."
+answer = "14.7"
+hints = [
+  "Split into stages: waiting for the 1st new face, then the 2nd new face, ...",
+  "With k faces already seen, a new face appears with probability (6 − k)/6, so that stage takes 6/(6 − k) rolls.",
+]
+solution = '''
+Stage by stage (expected rolls = 1/p for each):
+
+6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 6 × (1 + 1/2 + 1/3 + 1/4 + 1/5 + 1/6) = 6 × 2.45 = **14.7**.
+
+The last face alone takes 6 rolls on average. Finishing is the slow part.
+'''
+takeaway = "Coupon collector: n × (1 + 1/2 + ... + 1/n) ≈ n ln n."
+source = "Classic (coupon collector)"
+tol = 0.005
+
+[[problem]]
+id = "e12"
+level = 4
+title = "Distinct faces in six rolls"
+difficulty = "hard"
+topic = "indicators"
+prompt = '''You roll a die 6 times. What is the expected number of **different** faces that appear? Give 3 decimals.'''
+asks = "Sum over faces of P(that face appears at least once)."
+answer = "3.9906"
+hints = [
+  "Indicator for each face: does face j appear at least once in 6 rolls?",
+  "P(face j appears) = 1 − (5/6)^6.",
+]
+solution = '''
+For each face, P(appears) = 1 − (5/6)^6 ≈ 1 − 0.3349 = 0.6651.
+
+Six faces: 6 × 0.6651 ≈ **3.991**.
+
+So 6 rolls show only about 4 different faces. Collisions are common (birthday-problem logic again).
+'''
+takeaway = "Expected number of distinct values = Σ P(value shows up)."
+source = "Original"
+
+[[problem]]
+id = "e13"
+level = 4
+title = "Shared-birthday pairs"
+difficulty = "medium"
+topic = "indicators"
+prompt = '''30 people are in a room with 365 equally likely birthdays. What is the expected number of **pairs** of people who share a birthday? Give 3 decimals.'''
+asks = "C(30,2) pairs × P(a given pair matches)."
+answer = "1.1918"
+hints = [
+  "One indicator per pair of people.",
+  "C(30,2) = 435 pairs, each matching with probability 1/365.",
+]
+solution = '''
+435 pairs × 1/365 = 435/365 ≈ **1.192**.
+
+Expected matches above 1 explains why a shared birthday is likely (≈ 70%) with 30 people.
+'''
+takeaway = "Pairs grow like n²/2, which is why collisions show up so early."
+source = "Original"
+
+[[problem]]
+id = "e14"
+level = 4
+title = "Reach $10 before $0"
+difficulty = "medium"
+topic = "gambler's ruin"
+prompt = '''You start with $3 and bet $1 on fair coin flips (win +$1, lose −$1). You stop when you reach $10 or go broke. What is the probability you reach $10?'''
+asks = "Probability of hitting 10 before 0 in a fair random walk starting at 3."
+answer = "0.3"
+hints = [
+  "A fair game has expected profit 0, so your expected final wealth equals your start.",
+  "Final wealth is 10 with probability p, else 0. So 10p = 3.",
+]
+solution = '''
+The game is fair, so your expected final wealth = $3.
+
+Final wealth is $10 (prob p) or $0 (prob 1 − p): 10p = 3 → p = **0.3**.
+'''
+takeaway = "In a fair game, expected wealth never changes (martingale). That one fact solves ruin problems."
+source = "Classic (gambler's ruin)"
+
+[[problem]]
+id = "e15"
+level = 4
+title = "How long until it ends?"
+difficulty = "hard"
+topic = "gambler's ruin"
+prompt = '''Same game: start with $3, fair $1 bets, stop at $10 or $0. What is the expected number of flips until the game ends?'''
+asks = "Expected duration of a fair random walk from 3 absorbed at 0 and 10."
+answer = "21"
+hints = [
+  "Known result: for a fair walk from k to 0 or N, E[duration] = k(N − k).",
+  "Derive it: D(k) = 1 + ½D(k−1) + ½D(k+1), with D(0) = D(N) = 0.",
+]
+solution = '''
+Let D(k) = expected flips from $k. Then D(k) = 1 + ½D(k−1) + ½D(k+1) with D(0) = D(10) = 0.
+
+The solution is D(k) = k(10 − k). Check: k(10−k) − ½(k−1)(11−k) − ½(k+1)(9−k) = 1. ✓
+
+D(3) = 3 × 7 = **21**.
+'''
+takeaway = "Fair random walk exit time from k in [0, N]: k(N − k)."
+source = "Classic"
+
+[[problem]]
+id = "e16"
+level = 4
+title = "Variance of a die"
+difficulty = "medium"
+topic = "variance"
+prompt = '''What is the variance of a single fair die roll? Give 3 decimals.'''
+asks = "Var(X) = E[X²] − (E[X])² for X uniform on 1..6."
+answer = "35/12"
+hints = [
+  "E[X²] = (1 + 4 + 9 + 16 + 25 + 36)/6.",
+  "Subtract 3.5².",
+]
+solution = '''
+E[X²] = 91/6 ≈ 15.167. (E[X])² = 12.25.
+
+Var = 91/6 − 49/4 = 182/12 − 147/12 = 35/12 ≈ **2.917**.
+
+Standard deviation ≈ 1.71.
+'''
+takeaway = "Var = E[X²] − (E[X])². For independent sums, variances add."
+source = "Classic"
+
+[[problem]]
+id = "e17"
+level = 4
+title = "Longer piece of a stick"
+difficulty = "medium"
+topic = "continuous"
+prompt = '''A 1-meter stick is broken at a uniformly random point. What is the expected length of the **longer** piece?'''
+asks = "E[max(U, 1 − U)] for U uniform on [0,1]."
+answer = "0.75"
+hints = [
+  "The longer piece is always between 1/2 and 1.",
+  "By symmetry the longer piece is uniform on [1/2, 1].",
+]
+solution = '''
+The longer piece = max(U, 1 − U). As U ranges over [0,1], it is uniformly spread over [1/2, 1].
+
+Mean of uniform [1/2, 1] = **0.75**.
+'''
+takeaway = "Use symmetry to find the distribution, then the mean is easy."
+source = "Classic"
+
+[[problem]]
+id = "e18"
+level = 4
+title = "Minimum of two uniforms"
+difficulty = "hard"
+topic = "continuous"
+prompt = '''X and Y are independent and uniform on [0, 1]. What is E[min(X, Y)]?'''
+asks = "Expected value of the smaller of two uniform random numbers."
+answer = "1/3"
+hints = [
+  "P(min > t) = P(X > t)P(Y > t) = (1 − t)².",
+  "E[min] = ∫₀¹ P(min > t) dt.",
+]
+solution = '''
+P(min > t) = (1 − t)². For a non-negative variable, E = ∫ P(> t) dt:
+
+∫₀¹ (1 − t)² dt = 1/3 → **1/3**.
+
+Intuition: two random points cut [0,1] into 3 pieces, and by symmetry each has average length 1/3. The min is the first piece.
+'''
+takeaway = "n uniform points split [0,1] into n+1 pieces of equal average length 1/(n+1)."
+source = "Classic"
+
+[[problem]]
+id = "e19"
+level = 4
+title = "Runs of coin flips"
+difficulty = "hard"
+topic = "indicators"
+prompt = '''You flip a fair coin 10 times. A "run" is a maximal block of the same side, e.g. HHTHHH has 3 runs. What is the expected number of runs?'''
+asks = "1 + expected number of switches between consecutive flips."
+answer = "5.5"
+hints = [
+  "Each new run starts with a switch (H→T or T→H).",
+  "There are 9 consecutive pairs, each a switch with probability 1/2.",
+]
+solution = '''
+Runs = 1 + (number of switches). There are 9 adjacent pairs, each a switch with probability 1/2.
+
+E = 1 + 9 × 1/2 = **5.5**.
+'''
+takeaway = "Count the boundaries instead of the blocks."
+source = "Classic"
+
+[[problem]]
+id = "e20"
+level = 4
+title = "Cards until the first ace"
+difficulty = "hard"
+topic = "symmetry"
+prompt = '''You turn over cards from a shuffled 52-card deck one at a time. What is the expected position of the **first ace**? (Position 1 = first card.) Give 1 decimal.'''
+asks = "1 + expected number of non-aces dealt before the first ace."
+answer = "10.6"
+hints = [
+  "The 4 aces split the 48 non-aces into 5 gaps (before the 1st ace, between aces, after the last).",
+  "By symmetry each gap holds 48/5 non-aces on average.",
+]
+solution = '''
+The 4 aces cut the 48 other cards into 5 groups. By symmetry each group has the same expected size: 48/5 = 9.6.
+
+The first ace comes right after the first group: 9.6 + 1 = **10.6** = 53/5.
+
+Indicator check: each non-ace comes before all 4 aces with probability 1/5 → 48/5 non-aces before the first ace.
+'''
+takeaway = "k special items split the rest into k+1 symmetric gaps. First special card is at (n+1)/(k+1)."
+source = "Classic"
