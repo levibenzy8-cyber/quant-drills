@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quant Drills</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="Practice for quant trading interview math: six levels from counting to market making, with lessons, problems and a timed mental-math race. Runs entirely in your browser; progress is saved on this device.">
+<script>window.PY_APP={"module": "app.server", "packages": ["pydantic", "sqlite3"], "dbKey": "quant-drills-db-v1", "dbPath": "/data/progress.db", "env": {"QUANT_DRILLS_DB": "/data/progress.db"}};</script>
+<script src="boot.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">quant<span>drills</span></div>
+  <nav>
+    <button data-tab="learn" class="active">Learn</button>
+    <button data-tab="problems">Problems</button>
+    <button data-tab="review">Review <span id="review-badge" class="badge" hidden></span></button>
+    <button data-tab="race">Mental math</button>
+    <button data-tab="stats">Stats</button>
+  </nav>
+  <div id="day-streak" class="streak" title="Days in a row with practice"></div>
+</header>
+
+<main>
+  <!-- LEARN: the level path -->
+  <section id="tab-learn" class="tab">
+    <p class="intro">Work through the levels in order. Read the lesson, then solve problems.
+      Get <b>3 right in a row</b> to unlock the next level.</p>
+    <div id="levels"></div>
+  </section>
+
+  <!-- PROBLEMS: filterable list -->
+  <section id="tab-problems" class="tab" hidden>
+    <div class="filters">
+      <input id="f-q" type="search" placeholder="Search problems">
+      <select id="f-level"><option value="">All levels</option></select>
+      <select id="f-diff">
+        <option value="">Any difficulty</option>
+        <option>easy</option><option>medium</option><option>hard</option>
+      </select>
+      <select id="f-status">
+        <option value="">Any status</option>
+        <option value="unsolved">Unsolved</option>
+        <option value="solved">Solved</option>
+        <option value="missed">Missed</option>
+      </select>
+      <button id="pick" class="primary">Pick one for me</button>
+    </div>
+    <table class="list">
+      <thead><tr><th></th><th>Problem</th><th>Level</th><th>Topic</th><th>Difficulty</th></tr></thead>
+      <tbody id="problem-rows"></tbody>
+    </table>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="tab-review" class="tab" hidden>
+    <p class="intro">Problems you missed come back here: after 1 day, then 3, then 7. Get one right each time and it graduates.</p>
+    <div id="review-list"></div>
+  </section>
+
+  <!-- RACE -->
+  <section id="tab-race" class="tab" hidden>
+    <div class="race-setup" id="race-setup">
+      <label>Mode
+        <select id="race-mode">
+          <option value="classic">Classic (Zetamac default: + − × ÷)</option>
+          <option value="quant">Quant (percents, fractions, decimals)</option>
+        </select>
+      </label>
+      <label>Seconds <input id="race-seconds" type="number" value="120" min="30" max="600" step="30"></label>
+      <button id="race-start" class="primary">Start</button>
+      <p class="muted">Type the answer. It moves on automatically when it's right. No Enter needed.</p>
+    </div>
+    <div class="race" id="race" hidden>
+      <div class="race-top"><span id="race-time">120</span>s · score <b id="race-score">0</b></div>
+      <div class="race-q" id="race-q"></div>
+      <input id="race-input" inputmode="decimal" autocomplete="off">
+    </div>
+    <div id="race-result" class="race-result" hidden></div>
+  </section>
+
+  <!-- STATS -->
+  <section id="tab-stats" class="tab" hidden>
+    <div id="stats"></div>
+  </section>
+</main>
+
+<!-- Problem panel (opens over any tab) -->
+<div id="panel" class="panel" hidden>
+  <div class="panel-inner">
+    <button class="close" id="panel-close" aria-label="Close">×</button>
+    <div id="panel-body"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="race.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
